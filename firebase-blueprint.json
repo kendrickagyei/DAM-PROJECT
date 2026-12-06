@@ -1,0 +1,469 @@
+{
+  "entities": {
+    "Story": {
+      "title": "Story",
+      "description": "Published news item, radio audio story, Ghana Sign Language video, or Easy Read report.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique story identifier slug.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "format": {
+          "type": "string",
+          "description": "Story format category.",
+          "enum": ["story", "audio", "video", "report"]
+        },
+        "formatLabel": {
+          "type": "string",
+          "description": "Human-readable badge label for the story format.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "description": "Headline of the story or news update.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Short summary shown on cards.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "description": "Author display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "chapter": {
+          "type": "string",
+          "description": "Regional chapter or editorial desk.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "date": {
+          "type": "string",
+          "description": "Formatted publication date.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "readTime": {
+          "type": "string",
+          "description": "Estimated read, listen, or watch duration.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "metaNote": {
+          "type": "string",
+          "description": "Accessibility format note.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL for story cover photograph.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "imageAlt": {
+          "type": "string",
+          "description": "Descriptive alt text for screen readers.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "imageCaption": {
+          "type": "string",
+          "description": "Caption shown under lead photo.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "audioLabel": {
+          "type": "string",
+          "description": "Label describing narration audio.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "paragraphs": {
+          "type": "array",
+          "description": "Main body paragraphs."
+        },
+        "subheading": {
+          "type": "string",
+          "description": "Section subheading inside the article.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subParagraphs": {
+          "type": "array",
+          "description": "Paragraphs under the subheading."
+        },
+        "easyReadBullets": {
+          "type": "array",
+          "description": "Plain-language Easy Read bullet summary."
+        },
+        "relatedCampaignId": {
+          "type": "string",
+          "description": "Related campaign slug.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language of the story.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether the story is featured on the home page."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the story is publicly visible."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "UID of the staff author who created the story.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "format",
+        "formatLabel",
+        "title",
+        "excerpt",
+        "author",
+        "date",
+        "readTime",
+        "imageUrl",
+        "imageAlt",
+        "paragraphs",
+        "subheading",
+        "subParagraphs",
+        "easyReadBullets",
+        "relatedCampaignId",
+        "language",
+        "isPublished",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Accessible community gathering, workshop, or town hall.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique event identifier slug.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Formatted date and start time.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "selectLabel": {
+          "type": "string",
+          "description": "Label used in RSVP event selector.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "accessible": {
+          "type": "boolean",
+          "description": "Indicates verified physical and communication accessibility."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the event.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "description": "Venue or online meeting details.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "locationIcon": {
+          "type": "string",
+          "description": "Material icon name for physical or virtual venue.",
+          "enum": ["location_on", "videocam"]
+        },
+        "accessInfo": {
+          "type": "string",
+          "description": "Plain-language accessibility features available at the event.",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "ctaLabel": {
+          "type": "string",
+          "description": "Call-to-action button label.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "ctaVariant": {
+          "type": "string",
+          "description": "Visual button style.",
+          "enum": ["primary", "outline"]
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the event is publicly visible."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "UID of the staff editor who created the event.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "dateLabel",
+        "selectLabel",
+        "accessible",
+        "title",
+        "location",
+        "locationIcon",
+        "accessInfo",
+        "ctaLabel",
+        "ctaVariant",
+        "isPublished",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoryDraft": {
+      "title": "StoryDraft",
+      "description": "Unpublished story draft saved by a staff editor.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Draft identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "format": {
+          "type": "string",
+          "description": "Target story format.",
+          "enum": ["story", "audio", "video", "report"]
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "description": "Draft headline.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "altText": {
+          "type": "string",
+          "description": "Cover image alt text.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "body": {
+          "type": "string",
+          "description": "Draft body text.",
+          "minLength": 0,
+          "maxLength": 10000
+        },
+        "savedAt": {
+          "type": "string",
+          "description": "Display date when saved.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the editor who owns this draft.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "format",
+        "language",
+        "title",
+        "altText",
+        "body",
+        "savedAt",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BarrierReport": {
+      "title": "BarrierReport",
+      "description": "Accessibility barrier logged for staff review.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Barrier report identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location or website page of the barrier.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "details": {
+          "type": "string",
+          "description": "Description of the accessibility barrier.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "submittedAt": {
+          "type": "string",
+          "description": "Formatted submission date.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "description": "Resolution status.",
+          "enum": ["open", "resolved"]
+        },
+        "reporterUid": {
+          "type": "string",
+          "description": "UID of authenticated reporter.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "location",
+        "details",
+        "submittedAt",
+        "status",
+        "reporterUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized DAM editorial administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Staff member display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "description": "Editorial role label.",
+          "enum": ["admin", "editor"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Published news articles, audio stories, sign language videos, and Easy Read reports."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Upcoming accessible community events and workshops."
+    },
+    "/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/StoryDraft" },
+      "description": "Private story drafts owned by verified staff editors."
+    },
+    "/barrierReports/{reportId}": {
+      "schema": { "$ref": "#/entities/BarrierReport" },
+      "description": "Submitted accessibility barrier reports queued for editorial/admin resolution."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized staff admins allowed to publish and update news and events."
+    }
+  }
+}

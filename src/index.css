@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-blue-900: #0F3A7A;
+  --color-blue-600: #1F6FC9;
+  --color-green-700: #1E7A34;
+  --color-orange-600: #C2570A;
+  --color-sun-400: #FFC83D;
+  --color-ink: #1B2430;
+  --color-paper: #FFFFFF;
+  --color-mist: #F2F6FB;
+  --color-line: #C9D3E0;
+
+  --color-light-primary: #0F3A7A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-secondary: #1E7A34;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-accent: #C2570A;
+  --color-light-on-accent: #FFFFFF;
+  --color-light-link: #1F6FC9;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-alt: #F2F6FB;
+  --color-light-on-surface: #1B2430;
+  --color-light-on-surface-muted: #434750;
+  --color-light-border: #C9D3E0;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  --color-dark-primary: #AEC6FF;
+  --color-dark-on-primary: #002E6A;
+  --color-dark-secondary: #81DA88;
+  --color-dark-on-secondary: #003911;
+  --color-dark-accent: #FFB690;
+  --color-dark-on-accent: #552100;
+  --color-dark-link: #89ABF2;
+  --color-dark-surface: #0B141F;
+  --color-dark-surface-alt: #131C28;
+  --color-dark-on-surface: #EAF1FF;
+  --color-dark-on-surface-muted: #C4C6D2;
+  --color-dark-border: #3E4755;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-pad-40: 40px;
+  --spacing-2xl: 48px;
+  --spacing-btn-tall: 52px;
+  --spacing-3xl: 64px;
+  --spacing-section: 64px;
+  --spacing-hero-y: 80px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Atkinson Hyperlegible Next", sans-serif;
+  --font-quote: "Atkinson Hyperlegible Next", sans-serif;
+  --font-stat: "Atkinson Hyperlegible Next", sans-serif;
+  --font-headline: "Atkinson Hyperlegible Next", sans-serif;
+  --font-title: "Atkinson Hyperlegible Next", sans-serif;
+  --font-body: "Atkinson Hyperlegible", sans-serif;
+  --font-label: "Atkinson Hyperlegible", sans-serif;
+
+  --text-display-xl: 4rem;
+  --text-display-xl--line-height: 4.5rem;
+  --text-display-xl--letter-spacing: -0.02rem;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 2rem;
+  --text-display-xl-mobile--line-height: 2.5rem;
+  --text-display-xl-mobile--letter-spacing: -0.01rem;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-hero: 3.25rem;
+  --text-display-hero--line-height: 3.75rem;
+  --text-display-hero--letter-spacing: -0.02rem;
+  --text-display-hero--font-weight: 700;
+
+  --text-display-hero-mobile: 2rem;
+  --text-display-hero-mobile--line-height: 2.5rem;
+  --text-display-hero-mobile--letter-spacing: -0.01rem;
+  --text-display-hero-mobile--font-weight: 700;
+
+  --text-quote-lg: 1.875rem;
+  --text-quote-lg--line-height: 2.5rem;
+  --text-quote-lg--letter-spacing: -0.01rem;
+  --text-quote-lg--font-weight: 600;
+
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.5rem;
+  --text-display-lg--letter-spacing: -0.02rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 2.25rem;
+  --text-display-lg-mobile--letter-spacing: -0.01rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-stat-lg: 2.5rem;
+  --text-stat-lg--line-height: 3rem;
+  --text-stat-lg--letter-spacing: -0.02rem;
+  --text-stat-lg--font-weight: 700;
+
+  --text-stat-lg-mobile: 1.75rem;
+  --text-stat-lg-mobile--line-height: 2.25rem;
+  --text-stat-lg-mobile--letter-spacing: -0.01rem;
+  --text-stat-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.01rem;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.5rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: 0rem;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.25rem;
+  --text-headline-md--letter-spacing: 0rem;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.875rem;
+  --text-title-lg--letter-spacing: 0rem;
+  --text-title-lg--font-weight: 700;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.8rem;
+  --text-body-lg--letter-spacing: 0rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.6rem;
+  --text-body-md--letter-spacing: 0rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 1rem;
+  --text-label-lg--line-height: 1.375rem;
+  --text-label-lg--letter-spacing: 0rem;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 0.875rem;
+  --text-label-sm--line-height: 1.25rem;
+  --text-label-sm--letter-spacing: 0rem;
+  --text-label-sm--font-weight: 700;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+:focus-visible {
+  outline: 3px solid #1F6FC9;
+  outline-offset: 2px;
+}
+
+html.high-contrast body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.high-contrast .hc-surface {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast .hc-footer {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast .hc-footer h2,
+html.high-contrast .hc-footer p,
+html.high-contrast .hc-footer span {
+  color: #FFFFFF !important;
+}
+
+html.high-contrast .hc-footer .hc-link {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+}
+
+html.high-contrast .hc-footer :focus-visible {
+  outline-color: #FFFFFF !important;
+}
+
+html.high-contrast .hc-link {
+  color: #002E6A !important;
+  text-decoration: underline !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

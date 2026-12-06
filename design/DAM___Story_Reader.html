@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accra residents map step-free routes — Disability Advocacy Movement (DAM)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea9747289bf730e7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blue-900': '#0F3A7A',
+        'blue-600': '#1F6FC9',
+        'green-700': '#1E7A34',
+        'orange-600': '#C2570A',
+        'sun-400': '#FFC83D',
+        'ink': '#1B2430',
+        'paper': '#FFFFFF',
+        'mist': '#F2F6FB',
+        'line': '#C9D3E0',
+        'light-primary': '#0F3A7A',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#1E7A34',
+        'light-on-secondary': '#FFFFFF',
+        'light-accent': '#C2570A',
+        'light-on-accent': '#FFFFFF',
+        'light-link': '#1F6FC9',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F2F6FB',
+        'light-on-surface': '#1B2430',
+        'light-on-surface-muted': '#434750',
+        'light-border': '#C9D3E0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#002E6A',
+        'dark-secondary': '#81DA88',
+        'dark-on-secondary': '#003911',
+        'dark-accent': '#FFB690',
+        'dark-on-accent': '#552100',
+        'dark-link': '#89ABF2',
+        'dark-surface': '#0B141F',
+        'dark-surface-alt': '#131C28',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-muted': '#C4C6D2',
+        'dark-border': '#3E4755',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'pad-40': '40px',
+        '2xl': '48px',
+        'btn-tall': '52px',
+        '3xl': '64px',
+        'section': '64px',
+        'hero-y': '80px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'quote': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'stat': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'headline': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'title': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['4rem', { lineHeight: '4.5rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'display-xl-mobile': ['2rem', { lineHeight: '2.5rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'display-hero': ['3.25rem', { lineHeight: '3.75rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'display-hero-mobile': ['2rem', { lineHeight: '2.5rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'quote-lg': ['1.875rem', { lineHeight: '2.5rem', letterSpacing: '-0.01rem', fontWeight: '600' }],
+        'display-lg': ['3rem', { lineHeight: '3.5rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'display-lg-mobile': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'stat-lg': ['2.5rem', { lineHeight: '3rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'stat-lg-mobile': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'headline-lg': ['2.25rem', { lineHeight: '2.75rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'headline-lg-mobile': ['1.5rem', { lineHeight: '2rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'headline-md': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'title-lg': ['1.375rem', { lineHeight: '1.875rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.8rem', letterSpacing: '0rem', fontWeight: '400' }],
+        'body-md': ['1rem', { lineHeight: '1.6rem', letterSpacing: '0rem', fontWeight: '400' }],
+        'label-lg': ['1rem', { lineHeight: '1.375rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'label-sm': ['0.875rem', { lineHeight: '1.25rem', letterSpacing: '0rem', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'hero-arc-enter': '1000ms',
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'hero-arc-enter': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hero-arc-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :focus-visible {
+      outline: 3px solid #1F6FC9;
+      outline-offset: 2px;
+    }
+    html.high-contrast body {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    html.high-contrast .hc-surface {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+    html.high-contrast .hc-link {
+      color: #002E6A !important;
+      text-decoration: underline !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <a href="#main-content" class="fixed -top-24 left-md focus:top-md z-50 inline-flex items-center min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg">
+    <span data-design-text-token="label-lg">Skip to content</span>
+  </a>
+
+  <!-- Site Header -->
+  <header class="bg-light-surface dark:bg-dark-surface hc-surface">
+    <div class="bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl py-xs flex flex-wrap items-center justify-end gap-sm">
+        <div role="group" aria-label="Text size" class="inline-flex items-center rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xs gap-xs">
+          <button type="button" data-text-size="100" aria-pressed="true" class="inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded bg-blue-900 text-paper font-label text-label-sm">
+            <span data-design-text-token="label-sm">A</span>
+          </button>
+          <button type="button" data-text-size="115" aria-pressed="false" class="inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt font-label text-label-lg">
+            <span data-design-text-token="label-lg">A+</span>
+          </button>
+          <button type="button" data-text-size="130" aria-pressed="false" class="inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt font-label text-label-lg">
+            <span data-design-text-token="label-lg">A++</span>
+          </button>
+        </div>
+        <button id="contrast-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-xs min-h-12 min-w-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt font-label text-label-lg">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">contrast</span>
+          <span data-design-text-token="label-lg">Contrast</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl py-md flex flex-wrap items-center justify-between gap-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-sm min-h-12 rounded pr-sm" aria-label="Disability Advocacy Movement Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJiVOJF3hpyOEC8_WA3OMKij-bgnpM0UwAtx5F85eBHwxzFY3bikAYZNbrEGt7WKKzlpSESmZQ6zxURjHPTPPuCRiwA88RKoxzJ2G3grvpEl-qL68IEWwACk4PjLQA2VcysFC6StbGD686Fkg95HWlT4UznzyvZ2bLrXGhKSDs2Ugf85o2Gy13SVjJQWE3XlzuFqDRbh0PW2P0DyRgzeB5WMKQYPLcb0Q6rvqvej2Cyio-pWqPVjl2e48" alt="Disability Advocacy Movement logo: green, orange, and blue figures under a sweeping arc with a starburst" class="h-14 w-auto object-contain rounded-sm bg-paper shrink-0" data-stitch-original-src="12c61e96be507d57===../../uploads/whatsapp-image-2026-12-03-at-1-26-17-pm-2090d5.jpg">
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary dark:text-dark-primary leading-tight" data-design-text-token="title-lg">DAM</span>
+            <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Disability Advocacy Movement</span>
+          </span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" class="md:hidden inline-flex items-center gap-xs min-h-12 min-w-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-lg">Menu</span>
+        </button>
+
+        <nav id="primary-nav" aria-label="Primary navigation" class="hidden md:flex flex-wrap items-center justify-center gap-md w-full md:w-auto">
+          <a href="../stories/Stories.html" aria-current="page" class="inline-flex items-center min-h-12 px-md py-sm rounded bg-light-surface-alt dark:bg-dark-surface-alt font-label text-label-lg text-light-primary dark:text-dark-primary border border-light-border dark:border-dark-border hc-link">
+            <span data-design-text-token="label-lg">Stories</span>
+          </a>
+          <a href="../campaigns/Campaigns.html" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Campaigns</span>
+          </a>
+          <a href="../events/Events.html" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Events</span>
+          </a>
+          <a href="../resources/Resources.html" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Resources</span>
+          </a>
+          <a href="../about/About.html" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+        </nav>
+
+        <a href="../about/About.html#donate" data-component-id="button-action" data-component-type="button" data-component-variant="action" class="inline-flex items-center justify-center gap-xs min-h-12 min-w-12 px-lg py-sm rounded bg-orange-600 text-paper font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">volunteer_activism</span>
+          <span data-design-text-token="label-lg">Donate</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Article Header + Audio & Easy Read Bar -->
+    <article class="bg-light-surface dark:bg-dark-surface py-section lg:py-section-lg border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
+
+        <div class="flex flex-col gap-md max-w-3xl">
+          <a href="../stories/Stories.html" class="inline-flex items-center gap-xs min-h-12 self-start font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to all stories</span>
+          </a>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-blue-900 text-paper font-label text-label-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">article</span>
+              <span data-design-text-token="label-sm">Story</span>
+            </span>
+            <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="label-sm">Published Dec 1, 2026 · 5 min read</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary dark:text-dark-primary" data-design-text-token="display-lg">
+            Accra residents map step-free routes across twelve neighborhoods
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-lg">
+            By Akosua Frimpong · Greater Accra Chapter
+          </p>
+        </div>
+
+        <!-- Accessible Media Bar: Audio Read-Aloud & Easy Read Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <div class="lg:col-span-8 flex flex-col gap-xl">
+
+            <!-- Audio Narration Bar -->
+            <div class="p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface-alt dark:bg-dark-surface-alt flex flex-wrap items-center justify-between gap-md hc-surface">
+              <div class="flex items-center gap-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-orange-600 text-paper shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">headphones</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Listen to this story</span>
+                  <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="label-sm">English &amp; Twi narration · 4 min 30 sec</span>
+                </div>
+              </div>
+              <button type="button" id="audio-play-btn" aria-pressed="false" class="inline-flex items-center gap-xs min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600">
+                <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                <span id="audio-btn-label" data-design-text-token="label-lg">Play audio</span>
+              </button>
+            </div>
+
+            <!-- Lead Image -->
+            <figure class="flex flex-col gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDihv_Pz97j7wVPZGuunLwpqzN6u_5W2Wp038MtIzHAt-fGwJO8P-GnWk5VNcuead0f2imPPSP4Snxoe3q4ZOvaU8UgbviDZIbBU0Hz5lSDPZ5_D1cYrjeNZHCciCOceQi0Num9qy_bSk5uMmWbBYK5vO312lSepqu8EnLiE1rogm5QV-tuIVnTfdHr_aV-zjHVj6FMYZoO7fBjC83wTbUqGqRyMZY9pMTy4A-8qpfXzaWRSN8DDfq6" alt="A Ghanaian woman using a wheelchair speaks into a microphone at a sunny outdoor community gathering while neighbors listen attentively." class="w-full h-auto aspect-[16/9] object-cover rounded-xl border border-light-border dark:border-dark-border" data-stitch-original-src="8908e077514713af===../../images/story_featured.jpg">
+              <figcaption class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">
+                Community members reviewing curb audit maps in Osu and Kaneshie. Photo by DAM Media Team.
+              </figcaption>
+            </figure>
+
+            <!-- Article Body Copy -->
+            <div class="max-w-prose flex flex-col gap-lg">
+              <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+                Over sixty wheelchair users, blind commuters, and municipal planners spent three Saturdays walking Accra’s busiest bus corridors. Together, they recorded every broken curb, open drain, and inaccessible trotro stop across twelve neighborhoods.
+              </p>
+              <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+                Instead of waiting for distant reports, teams marked exact GPS locations and took clear street-level photos. Within two weeks, the Greater Accra chapter handed a plain-language priority list to three district assemblies.
+              </p>
+
+              <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary pt-sm" data-design-text-token="headline-md">
+                What changed first
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+                Four high-traffic intersections near Kaneshie Market and Ridge Hospital now have concrete ramps and tactile paving strips. Bus drivers on Route 14 also completed a two-hour workshop led by Deaf and blind commuters on clear stop announcements.
+              </p>
+              <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+                The full neighborhood map is available in plain text, high-contrast PDF, and screen-reader-friendly street lists so every commuter can plan a safer trip.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Easy Read Summary + Related Action -->
+          <aside class="lg:col-span-4 flex flex-col gap-lg">
+            <div class="p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface-alt dark:bg-dark-surface-alt flex flex-col gap-md hc-surface">
+              <div class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-green-700 dark:text-dark-secondary" aria-hidden="true">auto_stories</span>
+                <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Easy Read summary</h2>
+              </div>
+              <ul class="flex flex-col gap-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface list-disc pl-lg">
+                <li><span data-design-text-token="body-md">60 people with disabilities checked 12 neighborhoods in Accra.</span></li>
+                <li><span data-design-text-token="body-md">They marked broken paths and high bus steps on a map.</span></li>
+                <li><span data-design-text-token="body-md">4 busy crossings now have new ramps and safe walkways.</span></li>
+              </ul>
+            </div>
+
+            <div class="p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col gap-md hc-surface">
+              <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Back this campaign</h2>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                Add your name to help fund low-floor buses and audio stop announcements on twelve Accra routes.
+              </p>
+              <a href="../campaigns/Campaigns.html" class="inline-flex items-center justify-center min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600">
+                <span data-design-text-token="label-lg">View active campaign</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-alt dark:bg-dark-surface-alt py-section lg:py-section-lg hc-surface">
+    <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl grid grid-cols-1 md:grid-cols-4 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Contact</h2>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">14 Liberation Road, Accra, Ghana</p>
+        <a href="mailto:hello@dammovement.org" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">hello@dammovement.org</span></a>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">+233 30 200 4410</p>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary mb-xs" data-design-text-token="title-lg">Community</h2>
+        <a href="../stories/Stories.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Stories and news</span></a>
+        <a href="../campaigns/Campaigns.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Active campaigns</span></a>
+        <a href="../events/Events.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Upcoming events</span></a>
+        <a href="../about/About.html#volunteer" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">WhatsApp updates</span></a>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary mb-xs" data-design-text-token="title-lg">Accessibility</h2>
+        <a href="../about/About.html#accessibility" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Accessibility statement</span></a>
+        <a href="../resources/Resources.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Easy Read version</span></a>
+        <a href="../resources/Resources.html#report-barrier" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Report a barrier</span></a>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary mb-xs" data-design-text-token="title-lg">Sitemap</h2>
+        <a href="../resources/Resources.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Resource directory</span></a>
+        <a href="../about/About.html#donate" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Volunteer and donate</span></a>
+        <a href="../about/About.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">About DAM &amp; annual reports</span></a>
+        <a href="../dashboard/StaffDashboard.html" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Staff publishing dashboard</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const nav = document.getElementById('primary-nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+
+      const sizeBtns = document.querySelectorAll('[data-text-size]');
+      function applyTextSize(pct) {
+        document.documentElement.style.fontSize = pct + '%';
+        sizeBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-text-size') === String(pct);
+          btn.setAttribute('aria-pressed', String(active));
+          if (active) { btn.classList.add('bg-blue-900', 'text-paper'); } else { btn.classList.remove('bg-blue-900', 'text-paper'); }
+        });
+        try { localStorage.setItem('dam_text_size', String(pct)); } catch (e) {}
+      }
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { applyTextSize(btn.getAttribute('data-text-size')); });
+      });
+      try { const savedSize = localStorage.getItem('dam_text_size'); if (savedSize) applyTextSize(savedSize); } catch (e) {}
+
+      const contrastBtn = document.getElementById('contrast-toggle');
+      if (contrastBtn) {
+        contrastBtn.addEventListener('click', function () {
+          const isHigh = document.documentElement.classList.toggle('high-contrast');
+          contrastBtn.setAttribute('aria-pressed', String(isHigh));
+          try { localStorage.setItem('dam_high_contrast', isHigh ? '1' : '0'); } catch (e) {}
+        });
+        try {
+          if (localStorage.getItem('dam_high_contrast') === '1') {
+            document.documentElement.classList.add('high-contrast');
+            contrastBtn.setAttribute('aria-pressed', 'true');
+          }
+        } catch (e) {}
+      }
+
+      const audioBtn = document.getElementById('audio-play-btn');
+      const audioLabel = document.getElementById('audio-btn-label');
+      if (audioBtn && audioLabel) {
+        audioBtn.addEventListener('click', function () {
+          const playing = audioBtn.getAttribute('aria-pressed') === 'true';
+          audioBtn.setAttribute('aria-pressed', String(!playing));
+          audioLabel.textContent = playing ? 'Play audio' : 'Pause audio';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Disability Advocacy Movement (DAM)",
+  "description": "Accessible advocacy, community stories, campaigns, events, and staff publishing platform for Disability Advocacy Movement in Ghana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

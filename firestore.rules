@@ -1,0 +1,276 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'agyeikendrick9@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Helpers ---
+    function isValidStory(data) {
+      return data.keys().hasAll([
+        'id', 'format', 'formatLabel', 'title', 'excerpt', 'author', 'date',
+        'readTime', 'imageUrl', 'imageAlt', 'paragraphs', 'subheading',
+        'subParagraphs', 'easyReadBullets', 'relatedCampaignId', 'language',
+        'isPublished', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'format', 'formatLabel', 'title', 'excerpt', 'author', 'chapter',
+        'date', 'readTime', 'metaNote', 'imageUrl', 'imageAlt', 'imageCaption',
+        'audioLabel', 'paragraphs', 'subheading', 'subParagraphs',
+        'easyReadBullets', 'relatedCampaignId', 'language', 'isFeatured',
+        'isPublished', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.format in ['story', 'audio', 'video', 'report'] &&
+      data.formatLabel is string && data.formatLabel.size() >= 1 && data.formatLabel.size() <= 40 &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.excerpt is string && data.excerpt.size() >= 1 && data.excerpt.size() <= 300 &&
+      data.author is string && data.author.size() >= 1 && data.author.size() <= 80 &&
+      (!('chapter' in data) || (data.chapter is string && data.chapter.size() <= 80)) &&
+      data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+      data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 40 &&
+      (!('metaNote' in data) || (data.metaNote is string && data.metaNote.size() <= 120)) &&
+      data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 1000 &&
+      data.imageAlt is string && data.imageAlt.size() >= 1 && data.imageAlt.size() <= 300 &&
+      (!('imageCaption' in data) || (data.imageCaption is string && data.imageCaption.size() <= 300)) &&
+      (!('audioLabel' in data) || (data.audioLabel is string && data.audioLabel.size() <= 160)) &&
+      data.paragraphs is list && data.paragraphs.size() >= 1 && data.paragraphs.size() <= 20 && data.paragraphs[0] is string && data.paragraphs[0].size() <= 5000 &&
+      data.subheading is string && data.subheading.size() >= 1 && data.subheading.size() <= 120 &&
+      data.subParagraphs is list && data.subParagraphs.size() >= 1 && data.subParagraphs.size() <= 10 && data.subParagraphs[0] is string && data.subParagraphs[0].size() <= 5000 &&
+      data.easyReadBullets is list && data.easyReadBullets.size() >= 1 && data.easyReadBullets.size() <= 6 && data.easyReadBullets[0] is string && data.easyReadBullets[0].size() <= 300 &&
+      data.relatedCampaignId is string && data.relatedCampaignId.size() >= 1 && data.relatedCampaignId.size() <= 64 && data.relatedCampaignId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.language is string && data.language.size() >= 1 && data.language.size() <= 60 &&
+      (!('isFeatured' in data) || data.isFeatured is bool) &&
+      data.isPublished is bool &&
+      isValidId(data.authorUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll([
+        'id', 'dateLabel', 'selectLabel', 'accessible', 'title', 'location',
+        'locationIcon', 'accessInfo', 'ctaLabel', 'ctaVariant', 'isPublished',
+        'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'dateLabel', 'selectLabel', 'accessible', 'title', 'location',
+        'locationIcon', 'accessInfo', 'ctaLabel', 'ctaVariant', 'isPublished',
+        'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 60 &&
+      data.selectLabel is string && data.selectLabel.size() >= 1 && data.selectLabel.size() <= 140 &&
+      data.accessible is bool &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.location is string && data.location.size() >= 1 && data.location.size() <= 160 &&
+      data.locationIcon in ['location_on', 'videocam'] &&
+      data.accessInfo is string && data.accessInfo.size() >= 1 && data.accessInfo.size() <= 320 &&
+      data.ctaLabel is string && data.ctaLabel.size() >= 1 && data.ctaLabel.size() <= 60 &&
+      data.ctaVariant in ['primary', 'outline'] &&
+      data.isPublished is bool &&
+      isValidId(data.authorUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidDraft(data) {
+      return data.keys().hasAll([
+        'id', 'format', 'language', 'title', 'altText', 'body', 'savedAt',
+        'ownerUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'format', 'language', 'title', 'altText', 'body', 'savedAt',
+        'ownerUid', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.format in ['story', 'audio', 'video', 'report'] &&
+      data.language is string && data.language.size() >= 1 && data.language.size() <= 60 &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.altText is string && data.altText.size() <= 300 &&
+      data.body is string && data.body.size() <= 10000 &&
+      data.savedAt is string && data.savedAt.size() >= 1 && data.savedAt.size() <= 40 &&
+      isValidId(data.ownerUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidBarrierReport(data) {
+      return data.keys().hasAll([
+        'id', 'location', 'details', 'submittedAt', 'status', 'reporterUid',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'location', 'details', 'submittedAt', 'status', 'reporterUid',
+        'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.location is string && data.location.size() >= 1 && data.location.size() <= 200 &&
+      data.details is string && data.details.size() >= 1 && data.details.size() <= 1000 &&
+      data.submittedAt is string && data.submittedAt.size() >= 1 && data.submittedAt.size() <= 40 &&
+      data.status in ['open', 'resolved'] &&
+      isValidId(data.reporterUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt']) &&
+      isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+      data.role in ['admin', 'editor'] &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collections ---
+    match /stories/{storyId} {
+      allow get: if isValidId(storyId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isBootstrappedAdmin();
+      allow create: if isAdmin() &&
+        isValidId(storyId) &&
+        isValidStory(incoming()) &&
+        incoming().id == storyId &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(storyId) &&
+        isValidStory(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'format', 'formatLabel', 'title', 'excerpt', 'author', 'chapter',
+          'date', 'readTime', 'metaNote', 'imageUrl', 'imageAlt', 'imageCaption',
+          'audioLabel', 'paragraphs', 'subheading', 'subParagraphs',
+          'easyReadBullets', 'relatedCampaignId', 'language', 'isFeatured',
+          'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(storyId);
+    }
+
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isBootstrappedAdmin();
+      allow create: if isAdmin() &&
+        isValidId(eventId) &&
+        isValidEvent(incoming()) &&
+        incoming().id == eventId &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(eventId) &&
+        isValidEvent(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'dateLabel', 'selectLabel', 'accessible', 'title', 'location',
+          'locationIcon', 'accessInfo', 'ctaLabel', 'ctaVariant', 'isPublished',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    match /drafts/{draftId} {
+      allow get: if isVerifiedUser() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+      allow create: if isVerifiedUser() &&
+        isValidId(draftId) &&
+        isValidDraft(incoming()) &&
+        incoming().id == draftId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(draftId) &&
+        isValidDraft(incoming()) &&
+        (existing().ownerUid == request.auth.uid || isAdmin()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'format', 'language', 'title', 'altText', 'body', 'savedAt', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /barrierReports/{reportId} {
+      allow get: if isVerifiedUser() && isValidId(reportId) && (existing().reporterUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().reporterUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(reportId) &&
+        isValidBarrierReport(incoming()) &&
+        incoming().id == reportId &&
+        incoming().reporterUid == request.auth.uid &&
+        incoming().status == 'open' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(reportId) &&
+        isValidBarrierReport(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().reporterUid == existing().reporterUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (request.auth.uid == adminUid || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time;
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role']);
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+  }
+}

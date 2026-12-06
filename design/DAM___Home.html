@@ -1,0 +1,873 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disability Advocacy Movement (DAM) — Empowered voice. One movement. Equal right.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea9747289bf730e7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blue-900': '#0F3A7A',
+        'blue-600': '#1F6FC9',
+        'green-700': '#1E7A34',
+        'orange-600': '#C2570A',
+        'sun-400': '#FFC83D',
+        'ink': '#1B2430',
+        'paper': '#FFFFFF',
+        'mist': '#F2F6FB',
+        'line': '#C9D3E0',
+        'light-primary': '#0F3A7A',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#1E7A34',
+        'light-on-secondary': '#FFFFFF',
+        'light-accent': '#C2570A',
+        'light-on-accent': '#FFFFFF',
+        'light-link': '#1F6FC9',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F2F6FB',
+        'light-on-surface': '#1B2430',
+        'light-on-surface-muted': '#434750',
+        'light-border': '#C9D3E0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#002E6A',
+        'dark-secondary': '#81DA88',
+        'dark-on-secondary': '#003911',
+        'dark-accent': '#FFB690',
+        'dark-on-accent': '#552100',
+        'dark-link': '#89ABF2',
+        'dark-surface': '#0B141F',
+        'dark-surface-alt': '#131C28',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-muted': '#C4C6D2',
+        'dark-border': '#3E4755',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'pad-40': '40px',
+        '2xl': '48px',
+        'btn-tall': '52px',
+        '3xl': '64px',
+        'section': '64px',
+        'hero-y': '80px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'quote': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'stat': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'headline': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'title': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['4rem', { lineHeight: '4.5rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'display-xl-mobile': ['2rem', { lineHeight: '2.5rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'display-hero': ['3.25rem', { lineHeight: '3.75rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'display-hero-mobile': ['2rem', { lineHeight: '2.5rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'quote-lg': ['1.875rem', { lineHeight: '2.5rem', letterSpacing: '-0.01rem', fontWeight: '600' }],
+        'display-lg': ['3rem', { lineHeight: '3.5rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'display-lg-mobile': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'stat-lg': ['2.5rem', { lineHeight: '3rem', letterSpacing: '-0.02rem', fontWeight: '700' }],
+        'stat-lg-mobile': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'headline-lg': ['2.25rem', { lineHeight: '2.75rem', letterSpacing: '-0.01rem', fontWeight: '700' }],
+        'headline-lg-mobile': ['1.5rem', { lineHeight: '2rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'headline-md': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'title-lg': ['1.375rem', { lineHeight: '1.875rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.8rem', letterSpacing: '0rem', fontWeight: '400' }],
+        'body-md': ['1rem', { lineHeight: '1.6rem', letterSpacing: '0rem', fontWeight: '400' }],
+        'label-lg': ['1rem', { lineHeight: '1.375rem', letterSpacing: '0rem', fontWeight: '700' }],
+        'label-sm': ['0.875rem', { lineHeight: '1.25rem', letterSpacing: '0rem', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'hero-arc-enter': '1000ms',
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'hero-arc-enter': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hero-arc-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :focus-visible {
+      outline: 3px solid #1F6FC9;
+      outline-offset: 2px;
+    }
+
+    /* High-contrast mode overrides */
+    html.high-contrast body {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    html.high-contrast .hc-surface {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+    html.high-contrast .hc-link {
+      color: #002E6A !important;
+      text-decoration: underline !important;
+    }
+
+    /* One-time hero arc & starburst entrance (under 1.2s) */
+    @keyframes drawArc {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popStarburst {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .hero-arc-path {
+      animation: drawArc 900ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .hero-starburst {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popStarburst 900ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-arc-path,
+      .hero-starburst {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <!-- Skip to content link -->
+  <a href="#main-content" class="fixed -top-24 left-md focus:top-md z-50 inline-flex items-center min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg">
+    <span data-design-text-token="label-lg">Skip to content</span>
+  </a>
+
+  <!-- Site Header -->
+  <header class="bg-light-surface dark:bg-dark-surface hc-surface">
+    <!-- Slim Utility Bar -->
+    <div class="bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl py-xs flex flex-wrap items-center justify-end gap-sm">
+        <!-- Text Size Control (A / A+ / A++) -->
+        <div role="group" aria-label="Text size" class="inline-flex items-center rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xs gap-xs">
+          <button type="button" data-text-size="100" aria-pressed="true" class="inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded bg-blue-900 text-paper font-label text-label-sm">
+            <span data-design-text-token="label-sm">A</span>
+          </button>
+          <button type="button" data-text-size="115" aria-pressed="false" class="inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt font-label text-label-lg">
+            <span data-design-text-token="label-lg">A+</span>
+          </button>
+          <button type="button" data-text-size="130" aria-pressed="false" class="inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt font-label text-label-lg">
+            <span data-design-text-token="label-lg">A++</span>
+          </button>
+        </div>
+
+        <!-- Contrast Toggle -->
+        <button id="contrast-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-xs min-h-12 min-w-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt font-label text-label-lg">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">contrast</span>
+          <span data-design-text-token="label-lg">Contrast</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Nav: Logo Left, Links Center, Orange Donate Right -->
+    <div class="border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl py-md flex flex-wrap items-center justify-between gap-md">
+
+        <!-- DAM Logo -->
+        <a href="#top" class="inline-flex items-center gap-sm min-h-12 rounded pr-sm" aria-label="Disability Advocacy Movement Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJiVOJF3hpyOEC8_WA3OMKij-bgnpM0UwAtx5F85eBHwxzFY3bikAYZNbrEGt7WKKzlpSESmZQ6zxURjHPTPPuCRiwA88RKoxzJ2G3grvpEl-qL68IEWwACk4PjLQA2VcysFC6StbGD686Fkg95HWlT4UznzyvZ2bLrXGhKSDs2Ugf85o2Gy13SVjJQWE3XlzuFqDRbh0PW2P0DyRgzeB5WMKQYPLcb0Q6rvqvej2Cyio-pWqPVjl2e48" alt="Disability Advocacy Movement logo: green, orange, and blue figures under a sweeping arc with a starburst" class="h-14 w-auto object-contain rounded-sm bg-paper shrink-0" data-stitch-original-src="12c61e96be507d57===../../uploads/whatsapp-image-2026-12-03-at-1-26-17-pm-2090d5.jpg">
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary dark:text-dark-primary leading-tight" data-design-text-token="title-lg">DAM</span>
+            <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Disability Advocacy Movement</span>
+          </span>
+        </a>
+
+        <!-- Mobile Menu Button (< 720px) -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" class="md:hidden inline-flex items-center gap-xs min-h-12 min-w-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-lg">Menu</span>
+        </button>
+
+        <!-- Centered Primary Navigation -->
+        <nav id="primary-nav" aria-label="Primary navigation" class="hidden md:flex flex-wrap items-center justify-center gap-md w-full md:w-auto">
+          <a href="#stories" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Stories</span>
+          </a>
+          <a href="#campaigns" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Campaigns</span>
+          </a>
+          <a href="#events" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Events</span>
+          </a>
+          <a href="#resources" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">Resources</span>
+          </a>
+          <a href="#about" class="inline-flex items-center min-h-12 px-md py-sm rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-link">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+        </nav>
+
+        <!-- Donate CTA (Right) -->
+        <!-- COMPONENT: button-action -->
+        <a href="#get-involved" data-component-id="button-action" data-component-type="button" data-component-variant="action" class="inline-flex items-center justify-center gap-xs min-h-12 min-w-12 px-lg py-sm rounded bg-orange-600 text-paper font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">volunteer_activism</span>
+          <span data-design-text-token="label-lg">Donate</span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero Section: Two-column layout on white background -->
+    <section class="bg-light-surface dark:bg-dark-surface hc-surface py-hero-y">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col lg:flex-row items-center gap-xl lg:gap-2xl">
+
+        <!-- Left Column: Two-line 52px Headline, Short Supporting Sentence, Two 52px Buttons -->
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-lg">
+          <h1 class="font-display text-display-hero-mobile md:text-display-hero text-light-primary dark:text-dark-primary" data-design-text-token="display-hero">
+            Empowered voice.<br>One movement. Equal right.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+            Persons with disabilities and allies building equal access in Ghana.
+          </p>
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#get-involved" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm min-h-btn-tall min-w-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Join the movement</span>
+            </a>
+
+            <!-- COMPONENT: button-outline -->
+            <a href="#stories" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-sm min-h-btn-tall min-w-12 px-lg py-sm rounded border-2 border-blue-900 dark:border-dark-primary bg-light-surface dark:bg-dark-surface text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Read our stories</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Hero photo at 45% width, 24px rounded corners, soft shadow, flush to container right edge -->
+        <div class="w-full lg:w-[45%] shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyfo327M22pWDxZMsNuBlVRfOWDbCMMPaDDsNYJNffK6-mbg4Z6_x3gD4XKokET2TdK0Ywyg7t5RG0sX5nn1radPtekZE8lCmQhizHDWzS8vp9CSGc4d2vSz7TUGIVjzYhpdoicMVQh7T3kYW3xvwzLVeB2gzcropPSp96SnkJQ7LPrGMDDdrrRg_i3HKBGFX-ke7aFwk1h5oQkXR0of0bcP5YwskAmkXSCDgc6Qxw8H1zpi0nocjL" alt="Diverse Ghanaian people with disabilities, including a young man using a wheelchair and a woman with a white cane, smiling together at a sunny outdoor community gathering." class="w-full h-auto aspect-[4/3] object-cover rounded-xl border border-light-border dark:border-dark-border shadow-md" data-stitch-original-src="558528d7567348a3===../../images/hero_community.jpg">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Impact Stats Strip -->
+    <section aria-label="Movement impact" class="bg-light-surface-alt dark:bg-dark-surface-alt border-y border-light-border dark:border-dark-border py-pad-40 hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl grid grid-cols-1 sm:grid-cols-3 items-center gap-lg sm:gap-0 sm:divide-x sm:divide-light-border dark:sm:divide-dark-border">
+        <div class="flex flex-col gap-xs sm:pr-lg">
+          <span class="font-stat text-stat-lg-mobile md:text-stat-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="stat-lg">16 regions</span>
+          <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Community chapters across Ghana</span>
+        </div>
+
+        <div class="flex flex-col gap-xs sm:px-lg">
+          <span class="font-stat text-stat-lg-mobile md:text-stat-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="stat-lg">4,800+</span>
+          <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Members, families, and allies</span>
+        </div>
+
+        <div class="flex flex-col gap-xs sm:pl-lg">
+          <span class="font-stat text-stat-lg-mobile md:text-stat-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="stat-lg">120+</span>
+          <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Accessible events hosted this year</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Member Pull-Quote Section -->
+    <section aria-label="Member voice" class="py-section lg:py-section-lg bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl">
+        <figure class="grid grid-cols-1 md:grid-cols-12 gap-xl items-center p-xl rounded-md bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border hc-surface">
+          <div class="md:col-span-2 flex justify-start md:justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFxZf8pW4XN6MQJFTUTOslbFzdetXXWPjCzD2L1jGsy7hpP0rVC6WbbCm0873KH0OwHBY7q5BZdaGFqbVgl5RkfIBZUuoEUbdVLeEPx-CdDDn4sRl2m92Tw7nkxGp8tCP4F80mHsEPYDLOnMzGBwUhhxXl1yMXGoxc65sr939dmZxFzUXQpB1CMF4RDQoQ6CvSrApBxj1mgDVab8iPdRdK-lCEGNDxdtLlBSlZhyFwSbh0nWl6" alt="Portrait of Efua Mensah, a smiling Ghanaian disability rights advocate wearing glasses." class="w-[120px] h-[120px] object-cover rounded-full border-2 border-light-border dark:border-dark-border shrink-0" data-stitch-original-src="22fe0ccda273f214===../../images/member_quote.jpg">
+          </div>
+          <div class="md:col-span-10 flex flex-col gap-md">
+            <span class="material-symbols-outlined text-orange-600 dark:text-dark-accent leading-none" style="font-size: 64px;" aria-hidden="true">format_quote</span>
+            <blockquote class="font-quote text-quote-lg text-light-primary dark:text-dark-primary text-pretty" data-design-text-token="quote-lg">
+              “When we speak with one voice, inaccessible buses, schools, and clinics can no longer ignore us. Access is not a favor—it is our equal right.”
+            </blockquote>
+            <figcaption class="flex flex-col gap-xs pt-xs">
+              <span class="font-body text-body-md font-bold text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Efua Mensah</span>
+              <span class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Regional Coordinator, Central Region</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Latest from the movement -->
+    <section id="stories" class="py-section lg:py-section-lg bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">
+            Latest from the movement
+          </h2>
+          <a href="#all-stories" class="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link">
+            <span data-design-text-token="label-lg">View all stories</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Featured Post (Large) + 3 Supporting Posts -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+          <!-- Featured Post (6 cols) -->
+          <a href="#story-accra-forum" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="lg:col-span-6 group flex flex-col rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDihv_Pz97j7wVPZGuunLwpqzN6u_5W2Wp038MtIzHAt-fGwJO8P-GnWk5VNcuead0f2imPPSP4Snxoe3q4ZOvaU8UgbviDZIbBU0Hz5lSDPZ5_D1cYrjeNZHCciCOceQi0Num9qy_bSk5uMmWbBYK5vO312lSepqu8EnLiE1rogm5QV-tuIVnTfdHr_aV-zjHVj6FMYZoO7fBjC83wTbUqGqRyMZY9pMTy4A-8qpfXzaWRSN8DDfq6" alt="A Ghanaian woman using a wheelchair speaks into a microphone at an outdoor community forum in Accra while neighbors listen." class="w-full h-64 object-cover" data-stitch-original-src="8908e077514713af===../../images/story_featured.jpg">
+            <div class="p-lg flex flex-col gap-md flex-1">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-blue-900 text-paper font-label text-label-sm">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">article</span>
+                  <span data-design-text-token="label-sm">Story</span>
+                </span>
+                <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Dec 1, 2026</span>
+              </div>
+              <h3 class="font-title text-headline-md text-light-primary dark:text-dark-primary group-hover:underline" data-design-text-token="headline-md">
+                Accra residents map step-free routes across twelve neighborhoods
+              </h3>
+              <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface max-w-prose" data-design-text-token="body-lg">
+                Over sixty wheelchair users, blind commuters, and local planners walked key bus corridors to document broken curbs and push for immediate repairs.
+              </p>
+              <p class="mt-auto font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">
+                By Akosua Frimpong
+              </p>
+            </div>
+          </a>
+
+          <!-- 3 Post Cards (6 cols stacked) -->
+          <div class="lg:col-span-6 grid grid-cols-1 gap-lg">
+            <!-- Post 2: Audio -->
+            <a href="#story-radio" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group grid grid-cols-1 sm:grid-cols-12 gap-md p-md rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNgg3o9MnK38FI7k-aWgvZUWMTXZpo1mMxbSImtM2T2s0d1MDZDTBq1iI4lyuxsGpGR_Zu5OYWCONO03eGaworWa8oGevvwRNxuw91bRG2ADT-xaf7I4eNCoVz9PcB7Db2pu2sCLMaMDm5WFXI7dWNibVDlynty16oI6MMoApAE7saJKNl-u5hw3Yjpvf_PcP7P2uGKmrl_Sbl3X8MaG-mmreBWTXM9UqygYsHKv5mZsTuj3s" alt="A smiling blind Ghanaian radio host wears studio headphones and reads a Braille script beside a microphone." class="sm:col-span-4 w-full h-40 object-cover rounded" data-stitch-original-src="c9a31b42c1f777af===../../images/story_radio.jpg">
+              <div class="sm:col-span-8 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-orange-600 text-paper font-label text-label-sm">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">headphones</span>
+                    <span data-design-text-token="label-sm">Audio</span>
+                  </span>
+                  <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Nov 28, 2026</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary group-hover:underline" data-design-text-token="title-lg">
+                  Community radio brings health updates in Twi and Ga
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="body-md">
+                  Weekly broadcasts with full transcripts help blind and low-vision listeners stay informed.
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">By Kofi Owusu</p>
+              </div>
+            </a>
+
+            <!-- Post 3: Video -->
+            <a href="#story-gsl" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group grid grid-cols-1 sm:grid-cols-12 gap-md p-md rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC993zw-_jesP5sTEMJ3xnG3yJy2J8Ovzz3ecFWua85_cdFE6XxHK45PU_cJIcxWOARu-73wmeuzEyCxkjuLeCOpk9_nsV33WhHYlpfKQUUHHWaFcJA9okeQdXMK0Q672tIkRmBNbcJ_t64WDkU0GWDOBRgu1JSHk8R_Y2XffkzcewNxiGM_CXGMMfLWwEJ2Iq0rG9wa92-E5Qs_e70JYcKYMuaaCY0uvVmQUZ9DOo8uxM_A6MOqXkaxsxruy4" alt="A young Deaf Ghanaian woman teaches Ghana Sign Language to community members in a bright classroom." class="sm:col-span-4 w-full h-40 object-cover rounded" data-stitch-original-src="c4d613174ec020eb===../../images/story_sign_language.jpg">
+              <div class="sm:col-span-8 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-orange-600 text-paper font-label text-label-sm">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">play_circle</span>
+                    <span data-design-text-token="label-sm">Video</span>
+                  </span>
+                  <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Nov 24, 2026</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary group-hover:underline" data-design-text-token="title-lg">
+                  Free Ghana Sign Language classes open in Takoradi
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="body-md">
+                  Deaf youth leaders train clinic nurses and teachers with captioned video lessons.
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">By Esi Tetteh</p>
+              </div>
+            </a>
+
+            <!-- Post 4: Report -->
+            <a href="#story-easy-read" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group grid grid-cols-1 sm:grid-cols-12 gap-md p-md rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoj8kUn-FozGO9a7vzVYveqW_bFtAuIj2bRVw6TNllXvWNRXV4p21k-dhNquRWpAWXPGP7qt5zFCcZtRN7p9sHevPn0PCxevHopkHYmPEwipv9KqeXqgWosfnN36xZ1sgR3W6U25chPHUq8KZ7rQqRelvg798_90QQsaDWlf7YvdxnMF4r_Q8ysbM8mFcRDb_eeG5amRk1na7eTD6kqvOAU3U6YF-o_pDDHbIkz8jWlehQ30VuuQLeD83Ao1QQ8iY" alt="A smiling teenage student and a teacher read an illustrated Easy Read guide together in a sunny library." class="sm:col-span-4 w-full h-40 object-cover rounded" data-stitch-original-src="f35c099afb316a3d===../../images/story_inclusive_school.jpg">
+              <div class="sm:col-span-8 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-green-700 text-paper font-label text-label-sm">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span data-design-text-token="label-sm">Report</span>
+                  </span>
+                  <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Nov 19, 2026</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary group-hover:underline" data-design-text-token="title-lg">
+                  Easy Read guide to Ghana’s Disability Act
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="body-md">
+                  Our new plain-language booklet explains workplace, school, and voting rights in clear steps.
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">By DAM Policy Team</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Campaigns (3 items, each with progress or action) -->
+    <section id="campaigns" class="py-section lg:py-section-lg bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">
+            Active campaigns
+          </h2>
+          <a href="#all-campaigns" class="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link">
+            <span data-design-text-token="label-lg">See all campaigns</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <!-- Campaign 1 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+            <span class="inline-flex items-center gap-xs self-start px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt text-green-700 dark:text-dark-secondary font-label text-label-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">directions_bus</span>
+              <span data-design-text-token="label-sm">Transport access</span>
+            </span>
+            <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+              Step-free buses on twelve Accra routes
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              We are asking the transport ministry to fund ramps and audio stop announcements on busy commuter lines.
+            </p>
+            <div class="flex flex-col gap-xs mt-auto">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span data-design-text-token="label-sm">3,420 of 5,000 signatures</span>
+                <span class="tabular-nums" data-design-text-token="label-sm">68%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Campaign signature progress">
+                <div class="h-full bg-green-700 w-2/3"></div>
+              </div>
+            </div>
+            <a href="#sign-transport" class="inline-flex items-center justify-center min-h-12 px-md py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Sign the petition</span>
+            </a>
+          </article>
+
+          <!-- Campaign 2 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+            <span class="inline-flex items-center gap-xs self-start px-sm py-xs rounded-full bg-orange-600 text-paper font-label text-label-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">school</span>
+              <span data-design-text-token="label-sm">Inclusive schools</span>
+            </span>
+            <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+              Braille &amp; audio textbooks for every district
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              Helping public primary schools stock accessible learning kits before the new term starts.
+            </p>
+            <div class="flex flex-col gap-xs mt-auto">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span data-design-text-token="label-sm">18 of 24 districts funded</span>
+                <span class="tabular-nums" data-design-text-token="label-sm">75%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border overflow-hidden" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="District funding progress">
+                <div class="h-full bg-orange-600 w-3/4"></div>
+              </div>
+            </div>
+            <a href="#support-schools" class="inline-flex items-center justify-center min-h-12 px-md py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Back this campaign</span>
+            </a>
+          </article>
+
+          <!-- Campaign 3 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+            <span class="inline-flex items-center gap-xs self-start px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt text-light-primary dark:text-dark-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">medical_services</span>
+              <span data-design-text-token="label-sm">Healthcare</span>
+            </span>
+            <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+              Sign language interpreters in regional clinics
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              Deaf patients deserve private, accurate medical care without relying on family members to translate.
+            </p>
+            <div class="flex flex-col gap-xs mt-auto">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span data-design-text-token="label-sm">42 clinics joined</span>
+                <span class="tabular-nums" data-design-text-token="label-sm">42 / 60</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border overflow-hidden" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Clinic participation progress">
+                <div class="h-full bg-blue-600 w-2/3"></div>
+              </div>
+            </div>
+            <a href="#join-clinic-push" class="inline-flex items-center justify-center min-h-12 px-md py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contact your clinic</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section id="events" class="py-section lg:py-section-lg border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">
+            Upcoming events
+          </h2>
+          <a href="#all-events" class="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link">
+            <span data-design-text-token="label-lg">See full calendar</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <!-- Event 1 -->
+          <article class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums whitespace-nowrap" data-design-text-token="label-sm">Dec 10 • 10:00 AM</span>
+              <span class="inline-flex items-center gap-xs shrink-0 px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt text-green-700 dark:text-dark-secondary font-label text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Accessible: Yes</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+              National Disability Rights Town Hall
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted flex items-center gap-xs">
+              <span class="material-symbols-outlined text-base shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md">Accra Conference Centre &amp; Online</span>
+            </p>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              Access info: Step-free hall, Ghana Sign Language, live captions, quiet room, and Braille agendas.
+            </p>
+            <a href="#event-town-hall" class="mt-auto inline-flex items-center justify-center min-h-12 px-md py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt">
+              <span data-design-text-token="label-lg">Register to attend</span>
+            </a>
+          </article>
+
+          <!-- Event 2 -->
+          <article class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums whitespace-nowrap" data-design-text-token="label-sm">Dec 14 • 2:00 PM</span>
+              <span class="inline-flex items-center gap-xs shrink-0 px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt text-green-700 dark:text-dark-secondary font-label text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Accessible: Yes</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+              Caregiver Support Circle
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted flex items-center gap-xs">
+              <span class="material-symbols-outlined text-base shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md">Kumasi Community Library, Room 2</span>
+            </p>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              Access info: Ground-floor entrance, accessible restroom, Twi interpretation, and Easy Read handouts.
+            </p>
+            <a href="#event-caregiver" class="mt-auto inline-flex items-center justify-center min-h-12 px-md py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt">
+              <span data-design-text-token="label-lg">Save your seat</span>
+            </a>
+          </article>
+
+          <!-- Event 3 -->
+          <article class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums whitespace-nowrap" data-design-text-token="label-sm">Dec 19 • 11:00 AM</span>
+              <span class="inline-flex items-center gap-xs shrink-0 px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt text-green-700 dark:text-dark-secondary font-label text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Accessible: Yes</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+              Publishing Workshop
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted flex items-center gap-xs">
+              <span class="material-symbols-outlined text-base shrink-0" aria-hidden="true">videocam</span>
+              <span data-design-text-token="body-md">Online (Low-bandwidth audio option)</span>
+            </p>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              Access info: Screen-reader tested slides, live human captions, and full transcript sent afterward.
+            </p>
+            <a href="#event-workshop" class="mt-auto inline-flex items-center justify-center min-h-12 px-md py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt">
+              <span data-design-text-token="label-lg">Join workshop</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get help / Find resources (big plain links) -->
+    <section id="resources" class="py-section lg:py-section-lg bg-light-surface-alt dark:bg-dark-surface-alt border-b border-light-border dark:border-dark-border hc-surface">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
+        <div class="max-w-prose flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">
+            Get help and find resources
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">
+            Direct, plain-language guides and local support services.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <a href="#res-legal" class="flex items-center justify-between gap-md min-h-12 p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-surface">
+            <span class="flex items-center gap-md font-title text-title-lg text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-green-700 dark:text-dark-secondary shrink-0" aria-hidden="true">gavel</span>
+              <span data-design-text-token="title-lg">Legal aid &amp; disability rights</span>
+            </span>
+            <span class="material-symbols-outlined text-light-link dark:text-dark-link shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="#res-devices" class="flex items-center justify-between gap-md min-h-12 p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-surface">
+            <span class="flex items-center gap-md font-title text-title-lg text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-blue-600 dark:text-dark-link shrink-0" aria-hidden="true">accessible</span>
+              <span data-design-text-token="title-lg">Assistive devices &amp; mobility</span>
+            </span>
+            <span class="material-symbols-outlined text-light-link dark:text-dark-link shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="#res-education" class="flex items-center justify-between gap-md min-h-12 p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-surface">
+            <span class="flex items-center gap-md font-title text-title-lg text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-orange-600 dark:text-dark-accent shrink-0" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="title-lg">Inclusive schools &amp; grants</span>
+            </span>
+            <span class="material-symbols-outlined text-light-link dark:text-dark-link shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="#res-easy-read" class="flex items-center justify-between gap-md min-h-12 p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-surface">
+            <span class="flex items-center gap-md font-title text-title-lg text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-green-700 dark:text-dark-secondary shrink-0" aria-hidden="true">auto_stories</span>
+              <span data-design-text-token="title-lg">Easy Read &amp; audio library</span>
+            </span>
+            <span class="material-symbols-outlined text-light-link dark:text-dark-link shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter signup | Volunteer | Donate -->
+    <section id="get-involved" class="py-section lg:py-section-lg border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+
+        <!-- Newsletter signup -->
+        <div class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+          <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">
+            Newsletter signup
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+            Get one plain-text summary of stories and events each Friday. No spam.
+          </p>
+          <form id="newsletter-form" novalidate class="flex flex-col gap-sm mt-auto">
+            <label for="newsletter-email" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">
+              Email address
+            </label>
+            <input id="newsletter-email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="newsletter-hint" class="min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+            <span id="newsletter-hint" class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">
+              You can unsubscribe in one click at any time.
+            </span>
+            <span id="newsletter-error" role="alert" class="hidden items-center gap-xs font-label text-label-sm text-light-error dark:text-dark-error">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm">Enter a valid email address, like name@example.com.</span>
+            </span>
+            <span id="newsletter-status" role="status" class="hidden items-center gap-xs font-label text-label-sm text-green-700 dark:text-dark-secondary">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Subscribed. Check your inbox on Friday.</span>
+            </span>
+            <button type="submit" class="inline-flex items-center justify-center min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Subscribe to updates</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Volunteer -->
+        <div class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+          <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">
+            Volunteer
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+            Help transcribe audio stories, welcome guests at town halls, or translate guides into Twi, Ga, and Ewe.
+          </p>
+          <a href="#volunteer-signup" class="mt-auto inline-flex items-center justify-center min-h-12 px-lg py-sm rounded bg-green-700 text-paper font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Become a volunteer</span>
+          </a>
+        </div>
+
+        <!-- Donate -->
+        <div class="flex flex-col gap-md p-lg rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hc-surface">
+          <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">
+            Donate
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+            Every gift funds sign language interpreters, Braille printing, and community-led advocacy across all regions.
+          </p>
+          <a href="#donate-now" class="mt-auto inline-flex items-center justify-center min-h-12 px-lg py-sm rounded bg-orange-600 text-paper font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Support our work</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: 4 columns on desktop, stacked on mobile -->
+  <footer id="about" class="bg-light-surface-alt dark:bg-dark-surface-alt py-section lg:py-section-lg hc-surface">
+    <div class="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl grid grid-cols-1 md:grid-cols-4 gap-xl">
+
+      <div class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Contact</h2>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+          14 Liberation Road, Accra, Ghana
+        </p>
+        <a href="mailto:hello@dammovement.org" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link">
+          <span data-design-text-token="body-md">hello@dammovement.org</span>
+        </a>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">
+          +233 30 200 4410
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary mb-xs" data-design-text-token="title-lg">Community</h2>
+        <a href="#stories" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Stories and news</span></a>
+        <a href="#campaigns" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Active campaigns</span></a>
+        <a href="#events" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Upcoming events</span></a>
+        <a href="#whatsapp" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">WhatsApp updates</span></a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary mb-xs" data-design-text-token="title-lg">Accessibility</h2>
+        <a href="#a11y-statement" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Accessibility statement</span></a>
+        <a href="#easy-read" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Easy Read version</span></a>
+        <a href="#report-barrier" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Report a barrier</span></a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-light-primary dark:text-dark-primary mb-xs" data-design-text-token="title-lg">Sitemap</h2>
+        <a href="#resources" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Resource directory</span></a>
+        <a href="#get-involved" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Volunteer and donate</span></a>
+        <a href="#about-mission" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">About DAM &amp; annual reports</span></a>
+        <a href="#dashboard" class="inline-flex items-center min-h-12 font-body text-body-md text-light-link dark:text-dark-link hover:underline hc-link"><span data-design-text-token="body-md">Staff publishing dashboard</span></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const nav = document.getElementById('primary-nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+
+      // Text size control (A / A+ / A++), remembered per visitor
+      const sizeBtns = document.querySelectorAll('[data-text-size]');
+      function applyTextSize(pct) {
+        document.documentElement.style.fontSize = pct + '%';
+        sizeBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-text-size') === String(pct);
+          btn.setAttribute('aria-pressed', String(active));
+          if (active) {
+            btn.classList.add('bg-blue-900', 'text-paper');
+          } else {
+            btn.classList.remove('bg-blue-900', 'text-paper');
+          }
+        });
+        try { localStorage.setItem('dam_text_size', String(pct)); } catch (e) {}
+      }
+
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTextSize(btn.getAttribute('data-text-size'));
+        });
+      });
+
+      try {
+        const savedSize = localStorage.getItem('dam_text_size');
+        if (savedSize) applyTextSize(savedSize);
+      } catch (e) {}
+
+      // High-contrast toggle
+      const contrastBtn = document.getElementById('contrast-toggle');
+      if (contrastBtn) {
+        contrastBtn.addEventListener('click', function () {
+          const isHigh = document.documentElement.classList.toggle('high-contrast');
+          contrastBtn.setAttribute('aria-pressed', String(isHigh));
+          try { localStorage.setItem('dam_high_contrast', isHigh ? '1' : '0'); } catch (e) {}
+        });
+        try {
+          if (localStorage.getItem('dam_high_contrast') === '1') {
+            document.documentElement.classList.add('high-contrast');
+            contrastBtn.setAttribute('aria-pressed', 'true');
+          }
+        } catch (e) {}
+      }
+
+      // Newsletter inline validation
+      const form = document.getElementById('newsletter-form');
+      const emailInput = document.getElementById('newsletter-email');
+      const errorEl = document.getElementById('newsletter-error');
+      const statusEl = document.getElementById('newsletter-status');
+      if (form && emailInput && errorEl && statusEl) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = emailInput.value.trim();
+          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          if (!valid) {
+            emailInput.setAttribute('aria-invalid', 'true');
+            errorEl.classList.remove('hidden');
+            errorEl.classList.add('inline-flex');
+            statusEl.classList.add('hidden');
+            statusEl.classList.remove('inline-flex');
+            emailInput.focus();
+          } else {
+            emailInput.removeAttribute('aria-invalid');
+            errorEl.classList.add('hidden');
+            errorEl.classList.remove('inline-flex');
+            statusEl.classList.remove('hidden');
+            statusEl.classList.add('inline-flex');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
