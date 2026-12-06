@@ -2,43 +2,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-blue-900: #0F3A7A;
-  --color-blue-600: #1F6FC9;
-  --color-green-700: #1E7A34;
-  --color-orange-600: #C2570A;
-  --color-sun-400: #FFC83D;
-  --color-ink: #1B2430;
+  --color-blue-900: #173B57;
+  --color-blue-600: #2F6878;
+  --color-green-700: #356B52;
+  --color-orange-600: #A9502D;
+  --color-sun-400: #D9A441;
+  --color-ink: #1C2A33;
   --color-paper: #FFFFFF;
-  --color-mist: #F2F6FB;
-  --color-line: #C9D3E0;
+  --color-mist: #F4F6F8;
+  --color-line: #D3DCE3;
 
-  --color-light-primary: #0F3A7A;
+  --color-light-primary: #173B57;
   --color-light-on-primary: #FFFFFF;
-  --color-light-secondary: #1E7A34;
+  --color-light-secondary: #356B52;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-accent: #C2570A;
+  --color-light-accent: #A9502D;
   --color-light-on-accent: #FFFFFF;
-  --color-light-link: #1F6FC9;
+  --color-light-link: #2F6878;
   --color-light-surface: #FFFFFF;
-  --color-light-surface-alt: #F2F6FB;
-  --color-light-on-surface: #1B2430;
-  --color-light-on-surface-muted: #434750;
-  --color-light-border: #C9D3E0;
+  --color-light-surface-alt: #F4F6F8;
+  --color-light-on-surface: #1C2A33;
+  --color-light-on-surface-muted: #53616B;
+  --color-light-border: #D3DCE3;
   --color-light-error: #BA1A1A;
   --color-light-on-error: #FFFFFF;
 
-  --color-dark-primary: #AEC6FF;
-  --color-dark-on-primary: #002E6A;
-  --color-dark-secondary: #81DA88;
-  --color-dark-on-secondary: #003911;
-  --color-dark-accent: #FFB690;
-  --color-dark-on-accent: #552100;
-  --color-dark-link: #89ABF2;
-  --color-dark-surface: #0B141F;
-  --color-dark-surface-alt: #131C28;
-  --color-dark-on-surface: #EAF1FF;
-  --color-dark-on-surface-muted: #C4C6D2;
-  --color-dark-border: #3E4755;
+  --color-dark-primary: #B9D2E0;
+  --color-dark-on-primary: #16374A;
+  --color-dark-secondary: #9CCDAD;
+  --color-dark-on-secondary: #173422;
+  --color-dark-accent: #F0B08E;
+  --color-dark-on-accent: #412314;
+  --color-dark-link: #8DC8D5;
+  --color-dark-surface: #101A20;
+  --color-dark-surface-alt: #19252D;
+  --color-dark-on-surface: #EAF1F3;
+  --color-dark-on-surface-muted: #B9C5CA;
+  --color-dark-border: #394A54;
   --color-dark-error: #FFB4AB;
   --color-dark-on-error: #690005;
 
@@ -169,7 +169,7 @@
 }
 
 :focus-visible {
-  outline: 3px solid #1F6FC9;
+  outline: 3px solid #2F6878;
   outline-offset: 2px;
 }
 

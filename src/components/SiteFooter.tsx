@@ -6,7 +6,7 @@ export function SiteFooter({ altBackground: _altBackground = true }: { altBackgr
   return (
     <footer
       id="about-footer"
-      className="bg-black text-white border-t border-neutral-800 py-2xl md:py-section lg:py-section-lg hc-footer"
+      className="bg-blue-900 text-white border-t border-dark-border py-2xl md:py-section lg:py-section-lg hc-footer"
     >
       <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-xl gap-y-2xl lg:gap-y-xl items-start">
         <div className="flex flex-col items-start gap-xs min-w-0">
@@ -123,7 +123,7 @@ export function SiteFooter({ altBackground: _altBackground = true }: { altBackgr
         </div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl mt-2xl pt-lg border-t border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-sm">
+      <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl mt-2xl pt-lg border-t border-dark-border flex flex-col md:flex-row md:items-center justify-between gap-sm">
         <p className="font-body text-label-sm text-white">
           © 2026 Disability Advocacy Movement (DAM) Ghana. All rights reserved.
         </p>

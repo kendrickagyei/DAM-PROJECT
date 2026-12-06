@@ -3,8 +3,21 @@ import { SafeImage } from '../components/SafeImage';
 import { useDam } from '../context/DamContext';
 import { DAM_IMAGES } from '../data/seedData';
 import { initializeDonationPayment, verifyDonationPayment } from '../payments/paystack';
+import judeKwakuOsei from '../assets/images/Jude Kwaku Osei.jpg';
+import lindaBema from '../assets/images/Linda Bema.jpg';
+import manasi from '../assets/images/Manasi.jpeg';
+import maxwelEssienBoafo from '../assets/images/Maxwel Essien Boafo.jpg';
+import michelleSamba from '../assets/images/Michelle Samba.jpg';
 
 const GIFT_AMOUNTS = [50, 150, 500];
+
+const TEAM_MEMBERS: { name: string; image: string; position?: string }[] = [
+  { name: 'Jude Kwaku Osei', image: judeKwakuOsei, position: 'Secretary' },
+  { name: 'Linda Bema', image: lindaBema },
+  { name: 'Manasi', image: manasi },
+  { name: 'Maxwell Essien Boafo', image: maxwelEssienBoafo, position: 'President' },
+  { name: 'Michelle Samba', image: michelleSamba },
+];
 
 export function AboutPage() {
   const { selectedGiftAmount, setSelectedGiftAmount } = useDam();
@@ -34,7 +47,7 @@ export function AboutPage() {
         } else if (result.status === 'failed') {
           setDonationStatus('error');
           setDonationMessage(
-            'Paystack reports that this payment was not completed. No donation has been recorded.'
+            'This payment was not completed. No donation has been recorded.'
           );
         } else {
           setDonationStatus('pending');
@@ -45,7 +58,7 @@ export function AboutPage() {
         }
       })
       .catch((error: unknown) => {
-        console.error('Paystack donation verification failed:', error);
+        console.error('Donation payment verification failed:', error);
         setDonationStatus('error');
         setDonationMessage(
           `We could not confirm this payment yet. Please contact DAM and share this reference: ${reference}`
@@ -68,13 +81,9 @@ export function AboutPage() {
       );
       window.location.assign(authorizationUrl);
     } catch (error) {
-      console.error('Paystack donation initialization failed:', error);
+      console.error('Donation payment initialization failed:', error);
       setDonationStatus('error');
-      setDonationMessage(
-        error instanceof Error
-          ? error.message
-          : 'We could not start the payment. Please try again.'
-      );
+      setDonationMessage('We could not start the donation. Please try again or contact DAM.');
     }
   };
 
@@ -98,6 +107,54 @@ export function AboutPage() {
               className="w-full h-auto aspect-[4/3] object-cover rounded-xl border border-light-border dark:border-dark-border shadow-md"
               fallbackIcon="groups"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section
+        aria-labelledby="team-heading"
+        className="bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border py-2xl md:py-section lg:py-section-lg hc-surface"
+      >
+        <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl">
+          <div className="mb-xl max-w-[48rem]">
+            <h2
+              id="team-heading"
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary"
+            >
+              Meet our team
+            </h2>
+            <p className="mt-sm font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
+              The people working alongside communities to advance equal rights across Ghana.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-lg">
+            {TEAM_MEMBERS.map((member) => (
+              <figure
+                key={member.name}
+                className="rounded-2xl border border-light-border dark:border-dark-border bg-light-surface-alt dark:bg-dark-surface-alt p-sm shadow-sm transition-shadow duration-200 hover:shadow-md hc-surface"
+              >
+                <div className="overflow-hidden rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+                  <SafeImage
+                    src={member.image}
+                    alt={`Portrait of ${member.name}`}
+                    className="block aspect-[4/5] w-full object-cover object-center"
+                    fallbackIcon="person"
+                  />
+                </div>
+                <figcaption className="px-sm pb-sm pt-md text-center">
+                  <h3 className="font-title text-title-lg text-light-primary dark:text-dark-primary">
+                    {member.name}
+                  </h3>
+                  {member.position && (
+                    <p className="mt-xs font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                      {member.position}
+                    </p>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -298,7 +355,7 @@ export function AboutPage() {
                   htmlFor="donor-email"
                   className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
                 >
-                  Email for your Paystack receipt
+                  Email for your receipt
                 </label>
                 <input
                   id="donor-email"
@@ -335,12 +392,12 @@ export function AboutPage() {
               >
                 <span>
                   {donationStatus === 'initializing'
-                    ? 'Connecting to Paystack...'
+                    ? 'Preparing secure checkout...'
                     : donationStatus === 'verifying'
                       ? 'Verifying payment...'
                       : donationStatus === 'success'
                         ? 'Make another donation'
-                        : `Donate GHS ${selectedGiftAmount} with Paystack`}
+                        : `Donate GHS ${selectedGiftAmount}`}
                 </span>
               </button>
             </form>

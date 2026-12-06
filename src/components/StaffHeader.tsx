@@ -34,11 +34,11 @@ export function StaffHeader({ onFocusForm }: { onFocusForm: () => void }) {
           />
           <div className="flex flex-col justify-center min-w-0">
             <h1 className="font-headline text-title-lg md:text-headline-md text-light-primary dark:text-dark-primary leading-tight">
-              Staff publishing &amp; Firebase dashboard
+              Staff publishing dashboard
             </h1>
             <p className="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
               {user
-                ? `Signed in as ${user.email || user.displayName || 'Staff User'} · ${isAdmin ? 'Verified Firebase Editor' : 'Read-only account'}`
+                ? `Signed in as ${user.email || user.displayName || 'Staff User'} · ${isAdmin ? 'Verified editor' : 'Read-only account'}`
                 : 'Sign in with your authorized email and password to publish news & events'}
             </p>
           </div>

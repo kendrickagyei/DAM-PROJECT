@@ -28,7 +28,6 @@ export function StaffDashboardPage() {
     firebaseConnected,
     firestoreStoryIds,
     firestoreEventIds,
-    firebaseProjectInfo,
     signInWithEmailPassword,
     signOutAccount,
     seedStarterContentToFirestore,
@@ -37,7 +36,7 @@ export function StaffDashboardPage() {
 
   const [activeTab, setActiveTab] = useState<DashboardTab>('stories');
 
-  // Firebase panel states
+  // Editorial access panel state
   const [authBusy, setAuthBusy] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
@@ -117,9 +116,8 @@ export function StaffDashboardPage() {
       setLoginPassword('');
       setFirebaseNotice('Signed in. Checking publishing access.');
     } catch (err) {
-      setFirebaseError(
-        err instanceof Error ? err.message : 'Unable to sign in with email and password.'
-      );
+      console.error('Staff sign-in failed:', err);
+      setFirebaseError('Unable to sign in. Check your email and password.');
     } finally {
       setAuthBusy(false);
     }
@@ -131,9 +129,10 @@ export function StaffDashboardPage() {
     setFirebaseNotice(null);
     try {
       await signOutAccount();
-      setFirebaseNotice('Signed out of Firebase editorial session.');
+      setFirebaseNotice('Signed out of editorial session.');
     } catch (err) {
-      setFirebaseError(err instanceof Error ? err.message : 'Unable to sign out.');
+      console.error('Staff sign-out failed:', err);
+      setFirebaseError('Unable to sign out. Please try again.');
     } finally {
       setAuthBusy(false);
     }
@@ -146,16 +145,15 @@ export function StaffDashboardPage() {
     try {
       const res = await seedStarterContentToFirestore();
       if (res.storiesSeeded === 0 && res.eventsSeeded === 0) {
-        setFirebaseNotice('All starter stories and events are already saved in Firestore.');
+        setFirebaseNotice('All starter stories and events are already synced.');
       } else {
         setFirebaseNotice(
-          `Synced ${res.storiesSeeded} stories and ${res.eventsSeeded} events to Firebase Firestore.`
+          `Synced ${res.storiesSeeded} stories and ${res.eventsSeeded} events.`
         );
       }
     } catch (err) {
-      setFirebaseError(
-        err instanceof Error ? err.message : 'Could not sync starter data to Firestore.'
-      );
+      console.error('Starter content sync failed:', err);
+      setFirebaseError('Could not sync starter stories and events. Please try again.');
     } finally {
       setSyncBusy(false);
     }
@@ -168,14 +166,13 @@ export function StaffDashboardPage() {
     setFirebaseNotice(null);
     try {
       await authorizeStaffEditor(editorUid.trim(), editorName.trim());
-      setFirebaseNotice(`Authorized editor UID ${editorUid.trim()} in Firestore.`);
+      setFirebaseNotice('Editor access granted.');
       setEditorUid('');
       setEditorName('');
       setShowAddEditor(false);
     } catch (err) {
-      setFirebaseError(
-        err instanceof Error ? err.message : 'Could not authorize editor UID.'
-      );
+      console.error('Editor authorization failed:', err);
+      setFirebaseError('Could not authorize this editor. Please try again.');
     }
   };
 
@@ -237,21 +234,22 @@ export function StaffDashboardPage() {
         setLastPublishedId(updated.id);
         setStoryStatus(
           isAdmin
-            ? 'Story updated in Firebase Firestore and live on the site.'
-            : 'Story updated locally. Sign in as an admin to save to Firebase Firestore.'
+            ? 'Story updated and live on the site.'
+            : 'Story updated locally. Sign in as an admin to publish it.'
         );
       } else {
         const created = await publishStory(payload);
         setLastPublishedId(created.id);
         setStoryStatus(
           isAdmin
-            ? 'Post published to Firebase Firestore and live on the site.'
-            : 'Post published locally. Sign in as an admin to save to Firebase Firestore.'
+            ? 'Post published and live on the site.'
+            : 'Post published locally. Sign in as an admin to publish it.'
         );
       }
       resetStoryForm();
     } catch (err) {
-      setStoryError(err instanceof Error ? err.message : 'Unable to save story.');
+      console.error('Story save failed:', err);
+      setStoryError('Unable to save story. Please try again.');
     } finally {
       setStoryBusy(false);
     }
@@ -270,11 +268,12 @@ export function StaffDashboardPage() {
       });
       setStoryStatus(
         user
-          ? 'Draft saved to your Firebase workspace.'
+          ? 'Draft saved to your workspace.'
           : 'Draft saved locally in your browser.'
       );
     } catch (err) {
-      setStoryError(err instanceof Error ? err.message : 'Unable to save draft.');
+      console.error('Draft save failed:', err);
+      setStoryError('Unable to save draft. Please try again.');
     }
   };
 
@@ -300,10 +299,11 @@ export function StaffDashboardPage() {
       if (editingStoryId === id) resetStoryForm();
       setConfirmDeleteStoryId(null);
       setStoryStatus(
-        isAdmin ? 'Story removed from Firebase Firestore.' : 'Story removed locally.'
+        isAdmin ? 'Story removed.' : 'Story removed locally.'
       );
     } catch (err) {
-      setStoryError(err instanceof Error ? err.message : 'Unable to delete story.');
+      console.error('Story deletion failed:', err);
+      setStoryError('Unable to delete story. Please try again.');
     }
   };
 
@@ -368,20 +368,21 @@ export function StaffDashboardPage() {
         await updateEvent(editingEventId, payload);
         setEventStatus(
           isAdmin
-            ? 'Event updated in Firebase Firestore and live on the calendar.'
-            : 'Event updated locally. Sign in as an admin to save to Firebase Firestore.'
+            ? 'Event updated and live on the calendar.'
+            : 'Event updated locally. Sign in as an admin to publish it.'
         );
       } else {
         await createEvent(payload);
         setEventStatus(
           isAdmin
-            ? 'New event published to Firebase Firestore and live on the calendar.'
-            : 'Event created locally. Sign in as an admin to save to Firebase Firestore.'
+            ? 'New event published and live on the calendar.'
+            : 'Event created locally. Sign in as an admin to publish it.'
         );
       }
       resetEventForm();
     } catch (err) {
-      setEventError(err instanceof Error ? err.message : 'Unable to save event.');
+      console.error('Event save failed:', err);
+      setEventError('Unable to save event. Please try again.');
     } finally {
       setEventBusy(false);
     }
@@ -393,10 +394,11 @@ export function StaffDashboardPage() {
       if (editingEventId === id) resetEventForm();
       setConfirmDeleteEventId(null);
       setEventStatus(
-        isAdmin ? 'Event removed from Firebase Firestore.' : 'Event removed locally.'
+        isAdmin ? 'Event removed.' : 'Event removed locally.'
       );
     } catch (err) {
-      setEventError(err instanceof Error ? err.message : 'Unable to delete event.');
+      console.error('Event deletion failed:', err);
+      setEventError('Unable to delete event. Please try again.');
     }
   };
 
@@ -406,9 +408,9 @@ export function StaffDashboardPage() {
 
       <main id="main-content" className="py-2xl md:py-section lg:py-section-lg">
         <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
-          {/* Firebase Configuration & Editorial Access */}
+          {/* Editorial configuration and access */}
           <section
-            aria-label="Firebase configuration and editorial access"
+            aria-label="Editorial configuration and access"
             className="p-lg md:p-xl rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex flex-col gap-md hc-surface"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
@@ -421,14 +423,11 @@ export function StaffDashboardPage() {
                     database
                   </span>
                   <h2 className="font-headline text-headline-md text-light-primary dark:text-dark-primary">
-                    Firebase configuration &amp; live sync
+                    Publishing access &amp; live sync
                   </h2>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  Project <strong className="text-light-on-surface dark:text-dark-on-surface">{firebaseProjectInfo.projectId}</strong> · Database{' '}
-                  <strong className="text-light-on-surface dark:text-dark-on-surface break-all">
-                    {firebaseProjectInfo.databaseId}
-                  </strong>
+                  Manage editorial access and view content sync status.
                 </p>
               </div>
 
@@ -527,7 +526,7 @@ export function StaffDashboardPage() {
               </div>
               <div className="flex flex-col gap-xs">
                 <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  Synced in Firestore
+                  Synced content
                 </span>
                 <span className="font-body text-body-md font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">
                   {firestoreStoryIds.length} stories · {firestoreEventIds.length} events
@@ -548,8 +547,8 @@ export function StaffDashboardPage() {
                 ) : (
                   <>
                     You are signed in as <strong>{user.email}</strong>, but this account is not
-                    authorized to publish. Ask the primary admin to authorize your Firebase Auth
-                    UID (<code className="font-bold">{user.uid}</code>).
+                    authorized to publish. Ask the primary admin to grant this account publishing
+                    access.
                   </>
                 )}
               </p>
@@ -566,7 +565,7 @@ export function StaffDashboardPage() {
                     person_add
                   </span>
                   <span>
-                    {showAddEditor ? 'Hide staff editor form' : 'Authorize another staff editor UID'}
+                    {showAddEditor ? 'Hide staff editor form' : 'Authorize another editor'}
                   </span>
                 </button>
 
@@ -580,8 +579,8 @@ export function StaffDashboardPage() {
                       required
                       value={editorUid}
                       onChange={(e) => setEditorUid(e.target.value)}
-                      placeholder="Firebase Auth UID"
-                      aria-label="Staff Firebase Auth UID"
+                      placeholder="Editor account ID"
+                      aria-label="Staff editor account ID"
                       className="min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md"
                     />
                     <input
@@ -1060,7 +1059,7 @@ export function StaffDashboardPage() {
                           </span>
                           {firestoreStoryIds.includes(story.id) && (
                             <span className="font-label text-label-sm text-green-700 dark:text-dark-secondary">
-                              In Firestore
+                              Synced
                             </span>
                           )}
                         </div>
@@ -1352,7 +1351,7 @@ export function StaffDashboardPage() {
                           </span>
                           {firestoreEventIds.includes(ev.id) && (
                             <span className="font-label text-label-sm text-green-700 dark:text-dark-secondary">
-                              In Firestore
+                              Synced
                             </span>
                           )}
                         </div>
