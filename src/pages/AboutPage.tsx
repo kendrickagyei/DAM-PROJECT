@@ -1,17 +1,82 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { useDam } from '../context/DamContext';
 import { DAM_IMAGES } from '../data/seedData';
+import { initializeDonationPayment, verifyDonationPayment } from '../payments/paystack';
 
 const GIFT_AMOUNTS = [50, 150, 500];
 
 export function AboutPage() {
   const { selectedGiftAmount, setSelectedGiftAmount } = useDam();
-  const [donationConfirmed, setDonationConfirmed] = useState<number | null>(null);
+  const [donorEmail, setDonorEmail] = useState('');
+  const [donationStatus, setDonationStatus] = useState<
+    'idle' | 'initializing' | 'verifying' | 'success' | 'pending' | 'error'
+  >('idle');
+  const [donationMessage, setDonationMessage] = useState('');
   const [volunteerOpen, setVolunteerOpen] = useState(false);
   const [volunteerSent, setVolunteerSent] = useState(false);
   const [volunteerName, setVolunteerName] = useState('');
   const [volunteerRegion, setVolunteerRegion] = useState('Greater Accra');
+
+  useEffect(() => {
+    const reference = new URLSearchParams(window.location.search).get('reference');
+    if (!reference) return;
+
+    setDonationStatus('verifying');
+    setDonationMessage('');
+    void verifyDonationPayment(reference)
+      .then((result) => {
+        if (result.status === 'success') {
+          setDonationStatus('success');
+          setDonationMessage(
+            `Payment confirmed. Thank you for donating GHS ${result.amountGhs} to support accessible advocacy across Ghana.`
+          );
+        } else if (result.status === 'failed') {
+          setDonationStatus('error');
+          setDonationMessage(
+            'Paystack reports that this payment was not completed. No donation has been recorded.'
+          );
+        } else {
+          setDonationStatus('pending');
+          setDonationMessage(
+            'Your payment is not confirmed yet. If your account was charged, contact DAM and share this reference: ' +
+              reference
+          );
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Paystack donation verification failed:', error);
+        setDonationStatus('error');
+        setDonationMessage(
+          `We could not confirm this payment yet. Please contact DAM and share this reference: ${reference}`
+        );
+      })
+      .finally(() => {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+      });
+  }, []);
+
+  const handleDonationSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setDonationStatus('initializing');
+    setDonationMessage('');
+
+    try {
+      const { authorizationUrl } = await initializeDonationPayment(
+        selectedGiftAmount,
+        donorEmail
+      );
+      window.location.assign(authorizationUrl);
+    } catch (error) {
+      console.error('Paystack donation initialization failed:', error);
+      setDonationStatus('error');
+      setDonationMessage(
+        error instanceof Error
+          ? error.message
+          : 'We could not start the payment. Please try again.'
+      );
+    }
+  };
 
   return (
     <>
@@ -29,7 +94,7 @@ export function AboutPage() {
           <div className="md:col-span-5">
             <SafeImage
               src={DAM_IMAGES.heroCommunity}
-              alt="DAM community members smiling together at an outdoor gathering."
+              alt="DAM members with disabilities gathered at an indoor community event."
               className="w-full h-auto aspect-[4/3] object-cover rounded-xl border border-light-border dark:border-dark-border shadow-md"
               fallbackIcon="groups"
             />
@@ -202,51 +267,83 @@ export function AboutPage() {
             <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
               Every gift funds sign language interpreters, Braille printing, and community-led advocacy across all 16 regions.
             </p>
-            <div className="grid grid-cols-1 md:flex md:flex-wrap gap-sm pt-xs" role="group" aria-label="Donation amount">
-              {GIFT_AMOUNTS.map((amount) => {
-                const active = selectedGiftAmount === amount;
-                return (
-                  <button
-                    key={amount}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      setSelectedGiftAmount(amount);
-                      setDonationConfirmed(null);
-                    }}
-                    className={`w-full md:w-auto min-h-12 px-lg py-sm rounded font-label text-label-lg tabular-nums transition-colors duration-state-change whitespace-nowrap ${
-                      active
-                        ? 'bg-blue-900 text-paper'
-                        : 'border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface'
-                    }`}
-                  >
-                    GHS {amount}
-                  </button>
-                );
-              })}
-            </div>
-
-            {donationConfirmed !== null && (
-              <p
-                role="status"
-                className="inline-flex items-center gap-xs font-body text-body-md text-green-700 dark:text-dark-secondary"
+            <form onSubmit={handleDonationSubmit} className="flex flex-col gap-md">
+              <div
+                className="grid grid-cols-1 md:flex md:flex-wrap gap-sm pt-xs"
+                role="group"
+                aria-label="Donation amount"
               >
-                <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                  check_circle
-                </span>
-                <span>
-                  Thank you for pledging GHS {donationConfirmed} to support accessible advocacy across Ghana.
-                </span>
-              </p>
-            )}
+                {GIFT_AMOUNTS.map((amount) => {
+                  const active = selectedGiftAmount === amount;
+                  return (
+                    <button
+                      key={amount}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedGiftAmount(amount)}
+                      className={`w-full md:w-auto min-h-12 px-lg py-sm rounded font-label text-label-lg tabular-nums transition-colors duration-state-change whitespace-nowrap ${
+                        active
+                          ? 'bg-blue-900 text-paper'
+                          : 'border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface'
+                      }`}
+                    >
+                      GHS {amount}
+                    </button>
+                  );
+                })}
+              </div>
 
-            <button
-              type="button"
-              onClick={() => setDonationConfirmed(selectedGiftAmount)}
-              className="mt-auto w-full md:w-auto md:self-start inline-flex items-center justify-center min-h-12 px-xl py-sm rounded bg-orange-600 text-paper font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change"
-            >
-              <span>Donate GHS {selectedGiftAmount}</span>
-            </button>
+              <div className="flex flex-col gap-xs">
+                <label
+                  htmlFor="donor-email"
+                  className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+                >
+                  Email for your Paystack receipt
+                </label>
+                <input
+                  id="donor-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                  value={donorEmail}
+                  onChange={(event) => setDonorEmail(event.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md"
+                />
+              </div>
+
+              {donationMessage && (
+                <p
+                  role={donationStatus === 'error' ? 'alert' : 'status'}
+                  className={`font-body text-body-md ${
+                    donationStatus === 'success'
+                      ? 'text-green-700 dark:text-dark-secondary'
+                      : donationStatus === 'error'
+                        ? 'text-light-error dark:text-dark-error'
+                        : 'text-light-on-surface dark:text-dark-on-surface'
+                  }`}
+                >
+                  {donationMessage}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={donationStatus === 'initializing' || donationStatus === 'verifying'}
+                className="mt-auto w-full md:w-auto md:self-start inline-flex items-center justify-center min-h-12 px-xl py-sm rounded bg-orange-600 text-paper font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <span>
+                  {donationStatus === 'initializing'
+                    ? 'Connecting to Paystack...'
+                    : donationStatus === 'verifying'
+                      ? 'Verifying payment...'
+                      : donationStatus === 'success'
+                        ? 'Make another donation'
+                        : `Donate GHS ${selectedGiftAmount} with Paystack`}
+                </span>
+              </button>
+            </form>
           </div>
         </div>
       </section>

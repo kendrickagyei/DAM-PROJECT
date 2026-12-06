@@ -39,7 +39,7 @@ export function StaffHeader({ onFocusForm }: { onFocusForm: () => void }) {
             <p className="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
               {user
                 ? `Signed in as ${user.email || user.displayName || 'Staff User'} · ${isAdmin ? 'Verified Firebase Editor' : 'Read-only account'}`
-                : 'Sign in with Google below to publish news & events to Firebase'}
+                : 'Sign in with your authorized email and password to publish news & events'}
             </p>
           </div>
         </div>

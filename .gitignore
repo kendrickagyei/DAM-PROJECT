@@ -1,8 +1,11 @@
 /.aistudio/
+/.firebase/
+/samplefirebase.md
 node_modules/
 build/
 dist/
 coverage/
+/functions/lib/
 .DS_Store
 *.log
 .env*

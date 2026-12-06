@@ -74,9 +74,9 @@ export function HomePage() {
 
           <div className="md:col-span-5 md:relative">
             <SafeImage
-              src={DAM_IMAGES.heroCommunity}
-              alt="Diverse Ghanaian people with disabilities, including a young man using a wheelchair and a woman with a white cane, smiling together at a sunny outdoor community gathering."
-              className="w-full aspect-[4/3] md:aspect-auto md:absolute md:inset-0 md:h-full object-cover object-center rounded-xl border border-light-border dark:border-dark-border shadow-md"
+              src={DAM_IMAGES.homeHero}
+              alt="A wheelchair user and another person beside urban traffic."
+              className="w-full aspect-[4/3] md:aspect-auto md:absolute md:inset-0 md:h-full object-cover object-[center_25%] rounded-xl border border-light-border dark:border-dark-border shadow-md"
               fallbackIcon="groups"
             />
           </div>
@@ -128,7 +128,7 @@ export function HomePage() {
             <div className="md:col-span-3 lg:col-span-2 flex items-center gap-md md:justify-center min-w-0">
               <SafeImage
                 src={DAM_IMAGES.memberQuote}
-                alt="Portrait of Efua Mensah, a smiling Ghanaian disability rights advocate wearing glasses."
+                alt="DAM members gathered at an indoor community event."
                 className="w-20 h-20 sm:w-24 sm:h-24 md:w-[120px] md:h-[120px] object-cover rounded-full border-2 border-light-border dark:border-dark-border shrink-0"
                 fallbackIcon="person"
               />

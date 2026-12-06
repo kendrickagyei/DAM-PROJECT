@@ -35,7 +35,7 @@ import {
   firebaseConnectionInfo,
   handleFirestoreError,
   OperationType,
-  signInWithGoogle,
+  signInWithEmailPassword as signInWithFirebaseEmailPassword,
   signOutFirebase,
   testConnection,
 } from '../firebase';
@@ -130,7 +130,7 @@ interface DamContextValue {
   firestoreStoryIds: string[];
   firestoreEventIds: string[];
   firebaseProjectInfo: typeof firebaseConnectionInfo;
-  signInWithGoogleAccount: () => Promise<void>;
+  signInWithEmailPassword: (email: string, password: string) => Promise<void>;
   signOutAccount: () => Promise<void>;
   seedStarterContentToFirestore: () => Promise<{ storiesSeeded: number; eventsSeeded: number }>;
   authorizeStaffEditor: (uid: string, displayName: string) => Promise<void>;
@@ -160,7 +160,16 @@ function getFallbackImageForFormat(format: StoryFormat): string {
 }
 
 function resolveRealStoryImage(url: string, format: StoryFormat, storyId: string): string {
-  if (url.startsWith('/src/assets/')) return url;
+  const legacyImageReplacements: Record<string, string> = {
+    '/src/assets/images/hero_community_real_1796324252673.jpg': DAM_IMAGES.heroCommunity,
+    '/src/assets/images/member_efua_portrait_1796324254088.jpg': DAM_IMAGES.memberQuote,
+    '/src/assets/images/accra_forum_wheelchair_1796324253890.jpg': DAM_IMAGES.storyFeatured,
+    '/src/assets/images/community_radio_host_1796324254485.jpg': DAM_IMAGES.storyRadio,
+    '/src/assets/images/sign_language_class_1796324255299.jpg': DAM_IMAGES.storySignLanguage,
+    '/src/assets/images/inclusive_school_library_1796324255417.jpg': DAM_IMAGES.storyInclusiveSchool,
+  };
+  if (legacyImageReplacements[url]) return legacyImageReplacements[url];
+  if (url.startsWith('/src/assets/')) return getFallbackImageForFormat(format);
   const starterMatch = INITIAL_STORIES.find((s) => s.id === storyId);
   if (starterMatch) return starterMatch.imageUrl;
   if (url.includes('lh3.googleusercontent.com/aida/')) {
@@ -299,7 +308,11 @@ function mapDocToEvent(data: Record<string, unknown>, id: string): EventItem {
 }
 
 export function DamProvider({ children }: { children: React.ReactNode }) {
-  const [currentPage, setCurrentPage] = useState<PageId>('home');
+  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('reference')
+      ? 'about'
+      : 'home'
+  );
   const [activeStoryId, setActiveStoryId] = useState<string>(INITIAL_STORIES[0].id);
   const [selectedCampaignId, setSelectedCampaignId] = useState<string>(INITIAL_CAMPAIGNS[0].id);
   const [selectedEventTitle, setSelectedEventTitle] = useState<string>(INITIAL_EVENTS[0].selectLabel);
@@ -424,6 +437,8 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
     ) => {
       if (docs.length === 0) {
         setFirestoreStoryIds([]);
+        setStories([]);
+        saveToStorage('dam_stories', []);
         return;
       }
       const ids = docs.map((d) => d.id);
@@ -453,6 +468,8 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
     ) => {
       if (docs.length === 0) {
         setFirestoreEventIds([]);
+        setEvents([]);
+        saveToStorage('dam_events', []);
         return;
       }
       const ids = docs.map((d) => d.id);
@@ -892,8 +909,19 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
 
       const safeId = sanitizeId(id, 'story');
       const path = `stories/${safeId}`;
+      const storyRef = doc(db, 'stories', safeId);
+      let storyExists: boolean;
       try {
-        await deleteDoc(doc(db, 'stories', safeId));
+        storyExists = (await getDoc(storyRef)).exists();
+      } catch (error) {
+        handleFirestoreError(error, OperationType.GET, path);
+      }
+      if (!storyExists) {
+        throw new Error('This story is not saved in Firestore and cannot be deleted remotely.');
+      }
+
+      try {
+        await deleteDoc(storyRef);
       } catch (error) {
         handleFirestoreError(error, OperationType.DELETE, path);
       }
@@ -1130,8 +1158,8 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
     [isBootstrappedAdmin]
   );
 
-  const signInWithGoogleAccount = useCallback(async () => {
-    await signInWithGoogle();
+  const signInWithEmailPassword = useCallback(async (email: string, password: string) => {
+    await signInWithFirebaseEmailPassword(email, password);
   }, []);
 
   const signOutAccount = useCallback(async () => {
@@ -1183,7 +1211,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
     firestoreStoryIds,
     firestoreEventIds,
     firebaseProjectInfo: firebaseConnectionInfo,
-    signInWithGoogleAccount,
+    signInWithEmailPassword,
     signOutAccount,
     seedStarterContentToFirestore,
     authorizeStaffEditor,

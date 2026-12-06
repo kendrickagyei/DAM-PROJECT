@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { StaffHeader } from '../components/StaffHeader';
-import { BOOTSTRAPPED_ADMIN_EMAIL, useDam } from '../context/DamContext';
+import { useDam } from '../context/DamContext';
 import { EventItem, StoryItem } from '../types';
 
 type DashboardTab = 'stories' | 'events';
@@ -29,7 +29,7 @@ export function StaffDashboardPage() {
     firestoreStoryIds,
     firestoreEventIds,
     firebaseProjectInfo,
-    signInWithGoogleAccount,
+    signInWithEmailPassword,
     signOutAccount,
     seedStarterContentToFirestore,
     authorizeStaffEditor,
@@ -39,6 +39,8 @@ export function StaffDashboardPage() {
 
   // Firebase panel states
   const [authBusy, setAuthBusy] = useState(false);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [syncBusy, setSyncBusy] = useState(false);
   const [firebaseNotice, setFirebaseNotice] = useState<string | null>(null);
   const [firebaseError, setFirebaseError] = useState<string | null>(null);
@@ -105,16 +107,18 @@ export function StaffDashboardPage() {
     });
   };
 
-  const handleSignIn = async () => {
+  const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setAuthBusy(true);
     setFirebaseError(null);
     setFirebaseNotice(null);
     try {
-      await signInWithGoogleAccount();
-      setFirebaseNotice('Signed in with Google. Editorial sync is ready.');
+      await signInWithEmailPassword(loginEmail.trim(), loginPassword);
+      setLoginPassword('');
+      setFirebaseNotice('Signed in. Checking publishing access.');
     } catch (err) {
       setFirebaseError(
-        err instanceof Error ? err.message : 'Unable to sign in with Google right now.'
+        err instanceof Error ? err.message : 'Unable to sign in with email and password.'
       );
     } finally {
       setAuthBusy(false);
@@ -457,17 +461,43 @@ export function StaffDashboardPage() {
                     </button>
                   </>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={handleSignIn}
-                    disabled={authBusy}
-                    className="inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change whitespace-nowrap disabled:opacity-60"
+                  <form
+                    onSubmit={handleSignIn}
+                    className="flex flex-col sm:flex-row flex-wrap gap-sm"
                   >
-                    <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                      login
-                    </span>
-                    <span>{authBusy ? 'Signing in...' : 'Sign in with Google'}</span>
-                  </button>
+                    <input
+                      type="email"
+                      required
+                      autoComplete="username"
+                      aria-label="Admin email address"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="Email address"
+                      disabled={authBusy}
+                      className="min-h-12 min-w-0 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md disabled:opacity-60"
+                    />
+                    <input
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      aria-label="Admin password"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      placeholder="Password"
+                      disabled={authBusy}
+                      className="min-h-12 min-w-0 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md disabled:opacity-60"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authBusy}
+                      className="inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change whitespace-nowrap disabled:opacity-60"
+                    >
+                      <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                        login
+                      </span>
+                      <span>{authBusy ? 'Signing in...' : 'Sign in'}</span>
+                    </button>
+                  </form>
                 )}
               </div>
             </div>
@@ -510,10 +540,18 @@ export function StaffDashboardPage() {
                 role="status"
                 className="p-md rounded border border-light-border dark:border-dark-border bg-light-surface-alt dark:bg-dark-surface-alt font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
               >
-                You are signed in as <strong>{user.email}</strong>. Sign in with primary admin{' '}
-                <strong>{BOOTSTRAPPED_ADMIN_EMAIL}</strong> or ask the primary admin to authorize
-                your UID (<code className="font-bold">{user.uid}</code>) to publish live updates to
-                Firestore.
+                {!user.emailVerified ? (
+                  <>
+                    The email address for <strong>{user.email}</strong> is not verified. Verify it
+                    before publishing news.
+                  </>
+                ) : (
+                  <>
+                    You are signed in as <strong>{user.email}</strong>, but this account is not
+                    authorized to publish. Ask the primary admin to authorize your Firebase Auth
+                    UID (<code className="font-bold">{user.uid}</code>).
+                  </>
+                )}
               </p>
             )}
 
@@ -601,8 +639,10 @@ export function StaffDashboardPage() {
               <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
                 {authReady
                   ? user
-                    ? `You are signed in as ${user.email || 'a standard account'}. Sign out above and choose an authorized DAM Google account to publish news.`
-                    : 'Sign in with the authorized DAM Google account above to publish news. Published posts appear on the home page and Stories and News section.'
+                    ? !user.emailVerified
+                      ? `The email address for ${user.email || 'this account'} is not verified. Verify it before publishing news.`
+                      : `You are signed in as ${user.email || 'a standard account'}. Ask the primary admin to authorize this account to publish news.`
+                    : 'Sign in with an authorized email and password to publish news. Published posts appear on the home page and Stories and News section.'
                   : 'Please wait while we verify your account.'}
               </p>
             </section>

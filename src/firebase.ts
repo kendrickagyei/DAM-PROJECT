@@ -1,8 +1,8 @@
 import { initializeApp } from 'firebase/app';
+import { getAnalytics, isSupported } from 'firebase/analytics';
 import {
   getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
+  signInWithEmailAndPassword,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -11,13 +11,21 @@ import {
   getDocFromServer,
   getFirestore,
 } from 'firebase/firestore';
+import { getFunctions } from 'firebase/functions';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: 'select_account' });
+export const functions = getFunctions(app, 'us-central1');
+
+void isSupported()
+  .then((supported) => {
+    if (supported) getAnalytics(app);
+  })
+  .catch((error: unknown) => {
+    console.error('Firebase Analytics initialization failed:', error);
+  });
 
 export const firebaseConnectionInfo = {
   projectId: firebaseConfig.projectId,
@@ -90,8 +98,11 @@ export async function testConnection(): Promise<boolean> {
   }
 }
 
-export async function signInWithGoogle(): Promise<User> {
-  const result = await signInWithPopup(auth, googleProvider);
+export async function signInWithEmailPassword(
+  email: string,
+  password: string
+): Promise<User> {
+  const result = await signInWithEmailAndPassword(auth, email, password);
   return result.user;
 }
 

@@ -5,15 +5,23 @@ import {
   ResourceItem,
   StoryItem,
 } from '../types';
+import damGroupEvent from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/WhatsApp Image 2026-12-06 at 4.03.16 PM.jpeg';
+import damGroupMeeting from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/WhatsApp Image 2026-12-06 at 4.03.16 PM (1).jpeg';
+import damCommunityGathering from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/WhatsApp Image 2026-12-06 at 4.03.16 PM (2).jpeg';
+import damCommunitySpeaker from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/WhatsApp Image 2026-12-06 at 4.03.15 PM (2).jpeg';
+import damCommunitySupport from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/WhatsApp Image 2026-12-06 at 4.03.15 PM.jpeg';
+import damCommunityCollage from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/WhatsApp Image 2026-12-06 at 4.03.15 PM (1).jpeg';
+import accessibleStreetPhoto from '../assets/images/WhatsApp Unknown 2026-12-06 at 5.20.20 PM/pexels-safari-consoler-3290243-11742875.jpg';
 
 export const DAM_IMAGES = {
   logo: '/assets/dam-logo-mark.jpg',
-  heroCommunity: '/src/assets/images/hero_community_real_1796324252673.jpg',
-  memberQuote: '/src/assets/images/member_efua_portrait_1796324254088.jpg',
-  storyFeatured: '/src/assets/images/accra_forum_wheelchair_1796324253890.jpg',
-  storyRadio: '/src/assets/images/community_radio_host_1796324254485.jpg',
-  storySignLanguage: '/src/assets/images/sign_language_class_1796324255299.jpg',
-  storyInclusiveSchool: '/src/assets/images/inclusive_school_library_1796324255417.jpg',
+  homeHero: accessibleStreetPhoto,
+  heroCommunity: damGroupEvent,
+  memberQuote: damGroupMeeting,
+  storyFeatured: damCommunityGathering,
+  storyRadio: damCommunitySpeaker,
+  storySignLanguage: damCommunitySupport,
+  storyInclusiveSchool: damCommunityCollage,
 };
 
 export const INITIAL_STORIES: StoryItem[] = [
@@ -31,9 +39,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     metaNote: 'Includes audio narration and Easy Read summary',
     imageUrl: DAM_IMAGES.storyFeatured,
     imageAlt:
-      'A Ghanaian woman using a wheelchair speaks into a microphone at an outdoor community forum in Accra while neighbors listen.',
-    imageCaption:
-      'Community members reviewing curb audit maps in Osu and Kaneshie. Photo by DAM Media Team.',
+      'DAM members with disabilities gathered at an indoor community event.',
+    imageCaption: 'DAM members attending a community event. Photo supplied by DAM.',
     audioLabel: 'English & Twi narration · 4 min 30 sec',
     paragraphs: [
       'Over sixty wheelchair users, blind commuters, and municipal planners spent three Saturdays walking Accra’s busiest bus corridors. Together, they recorded every broken curb, open drain, and inaccessible trotro stop across twelve neighborhoods.',
@@ -66,10 +73,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     readTime: '6 min listen',
     metaNote: 'Transcript included',
     imageUrl: DAM_IMAGES.storyRadio,
-    imageAlt:
-      'A smiling blind Ghanaian radio host wears studio headphones and reads a Braille script beside a microphone.',
-    imageCaption:
-      'Kofi Owusu preparing Braille cue sheets before the Tuesday evening broadcast in Accra.',
+    imageAlt: 'A community member with a white cane speaks into a microphone at a DAM event.',
+    imageCaption: 'A community member speaking at a DAM event. Photo supplied by DAM.',
     audioLabel: 'Twi & Ga broadcast with English transcript · 6 min 15 sec',
     paragraphs: [
       'Every Tuesday at 6:00 PM, four community radio stations across Greater Accra and Eastern Region air a thirty-minute plain-language bulletin created by blind and low-vision broadcasters.',
@@ -101,10 +106,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     readTime: '4 min watch',
     metaNote: 'Captions & GSL',
     imageUrl: DAM_IMAGES.storySignLanguage,
-    imageAlt:
-      'A young Deaf Ghanaian woman teaches Ghana Sign Language to community members in a bright classroom.',
-    imageCaption:
-      'Esi Tetteh leading a weekly Ghana Sign Language practice circle at the Takoradi community hall.',
+    imageAlt: 'A DAM member assists another attendee at a community event.',
+    imageCaption: 'DAM members supporting one another at a community event. Photo supplied by DAM.',
     audioLabel: 'Captioned GSL lesson with spoken English & Fante audio · 4 min 10 sec',
     paragraphs: [
       'Deaf youth leaders in Sekondi-Takoradi have opened free evening Ghana Sign Language (GSL) classes designed specifically for clinic nurses, pharmacists, and primary school teachers.',
@@ -136,10 +139,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     readTime: '7 min read',
     metaNote: 'Easy Read',
     imageUrl: DAM_IMAGES.storyInclusiveSchool,
-    imageAlt:
-      'A smiling teenage student and a teacher read an illustrated Easy Read guide together in a sunny library.',
-    imageCaption:
-      'Students and facilitators reviewing the Easy Read edition of Act 715 at a community library.',
+    imageAlt: 'Collage of DAM members taking part in community events.',
+    imageCaption: 'DAM members at community events. Photo supplied by DAM.',
     audioLabel: 'English plain-language audio edition · 7 min 00 sec',
     paragraphs: [
       'Legal language should never keep people from claiming their rights. DAM’s Policy Team worked with 25 self-advocates with intellectual disabilities to rewrite key sections of Ghana’s Persons with Disability Act (Act 715) in short, active sentences.',
@@ -171,10 +172,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     readTime: '4 min read',
     metaNote: 'Ashanti Chapter',
     imageUrl: DAM_IMAGES.heroCommunity,
-    imageAlt:
-      'Diverse Ghanaian people with disabilities smiling together at an outdoor community event.',
-    imageCaption:
-      'Ashanti Chapter members celebrating the opening of widened market walkways in Kumasi.',
+    imageAlt: 'DAM members with disabilities at a community event.',
+    imageCaption: 'DAM members taking part in a community event. Photo supplied by DAM.',
     audioLabel: 'English & Twi audio summary · 3 min 50 sec',
     paragraphs: [
       'Traders and customers using wheelchairs or walking frames often struggled with steep drainage slabs at busy markets in Kumasi. Working together, the Ashanti Chapter and market leaders surveyed three main entrances.',
@@ -206,10 +205,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     readTime: '14 min audio',
     metaNote: '14 min audio',
     imageUrl: DAM_IMAGES.memberQuote,
-    imageAlt:
-      'Portrait of Efua Mensah, Regional Coordinator in Central Region.',
-    imageCaption:
-      'Efua Mensah, Regional Coordinator in Central Region, hosting the parent roundtable.',
+    imageAlt: 'DAM members gathered at an indoor community event.',
+    imageCaption: 'DAM members taking part in a community gathering. Photo supplied by DAM.',
     audioLabel: 'Parent roundtable recording · 14 min 00 sec',
     paragraphs: [
       'In this recorded conversation, three mothers from Cape Coast and Elmina talk honestly about enrolling their children in neighborhood primary schools and securing Braille slates and seating support.',
@@ -241,10 +238,8 @@ export const INITIAL_STORIES: StoryItem[] = [
     readTime: '8 min read',
     metaNote: 'PDF & Plain Text',
     imageUrl: DAM_IMAGES.storyInclusiveSchool,
-    imageAlt:
-      'Advocates reviewing printed Braille and large-print guides.',
-    imageCaption:
-      'Research volunteers checking accessible clinic audit sheets before publication.',
+    imageAlt: 'Collage of DAM members taking part in community events.',
+    imageCaption: 'DAM members at community events. Photo supplied by DAM.',
     audioLabel: 'Executive summary narration · 5 min 20 sec',
     paragraphs: [
       'Between July and October 2026, DAM chapter teams visited 48 district clinics across all 16 regions using a plain-language 12-point accessibility checklist.',

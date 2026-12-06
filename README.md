@@ -22,15 +22,58 @@ bun run build
 
 The `lint` script runs the TypeScript compiler without emitting files.
 
+## Firebase setup
+
+The app is configured for the Firebase project in `.firebaserc` and `firebase-applet-config.json`. The Firebase JavaScript SDK is already included in the dependencies and is used for email/password Authentication, Firestore, and supported-browser Analytics. Firebase CLI configuration connects Hosting to the Vite `dist` output and deploys `firestore.rules`.
+
+Install the Firebase CLI if it is not already available, then authenticate:
+
+```sh
+npm install -g firebase-tools
+firebase login
+```
+
+Build and deploy Hosting and Firestore rules when you are ready:
+
+```sh
+npm run build
+firebase deploy --only hosting,firestore:rules
+```
+
 ## Admin news publishing
 
-1. In the Firebase project configured in `firebase-applet-config.json`, enable **Google** under Authentication sign-in providers.
-2. Deploy the Firestore security rules from `firestore.rules` using the Firebase Console or Firebase CLI. Publishing requires those rules to be active.
+1. In the Firebase project configured in `firebase-applet-config.json`, enable **Email/Password** under Authentication sign-in providers and create the authorized staff accounts. The dashboard does not provide public account registration.
+2. Ensure Firestore rules from `firestore.rules` are deployed. Publishing requires those rules to be active.
 3. Open **Admin login & publishing** in the site footer, or choose **Admin login & publish news** on the Stories and News page.
-4. Sign in with an authorized, verified Google account. The primary admin is configured in `src/context/DamContext.tsx` and `firestore.rules`; that admin can grant editor access to additional Firebase Auth UIDs from the dashboard.
+4. Sign in with an authorized, verified email/password account. The primary admin is configured in `src/context/DamContext.tsx` and `firestore.rules`; that admin can grant editor access to additional Firebase Auth UIDs from the dashboard. Publishing is blocked until the account's email is verified and the account is authorized.
 5. In **Update News & Stories**, choose a format and language, enter the headline, image alt text, and article body, then select **Publish post**.
 
-Published stories are saved in Firestore and appear on the home page and in the Stories and News section. Story format filters include stories, audio, video, and Easy Read reports. Sign in to the dashboard to edit or remove published news.
+Published stories are saved in Firestore and appear on the home page and in the Stories and News section. Story format filters include stories, audio, video, and Easy Read reports. Sign in to the dashboard to edit or remove published news. Firestore is the source of truth: if there are no published documents, the site shows no stories or events until the admin publishes content or uses **Sync starter news & events** to copy the starter items into Firestore.
+
+## Donations and Paystack
+
+The **Support our work** section on the About page uses Firebase callable functions to initialize Paystack checkout and verify the payment after the donor returns to the site. The backend accepts only GHS 50, GHS 150, and GHS 500 donations, requires an email for the Paystack receipt, and keeps transaction records private in Firestore. The frontend never receives the Paystack secret key.
+
+Before deploying the payment functions:
+
+1. Make sure the Firebase project is on the Blaze plan, which is required for Cloud Functions.
+2. Set the Paystack secret without pasting it into source files or chat:
+
+   ```sh
+   firebase functions:secrets:set PAYSTACK_SECRET_KEY
+   ```
+
+   Enter a Paystack **secret** key at the hidden prompt. Start with a test secret key; the Paystack public key is not used by this server-redirect flow.
+3. Deploy the functions:
+
+   ```sh
+   firebase deploy --only functions
+   ```
+
+   During deployment, set `APP_BASE_URL` to the HTTPS origin of the Hostinger-hosted site. Use `http://localhost:3000` only for local development.
+4. Configure Paystack to use test mode and complete a test donation before accepting live payments.
+
+The Firebase Functions backend handles checkout initialization and checks the transaction reference, status, amount, and currency directly with Paystack before displaying confirmation. Do not deploy the Paystack secret to Vite or commit it to Git.
 
 ## Push to GitHub
 
