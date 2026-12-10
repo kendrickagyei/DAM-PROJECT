@@ -33,24 +33,35 @@ npm install -g firebase-tools
 firebase login
 ```
 
-Build and deploy Hosting and Firestore rules when you are ready:
+Build and deploy Firebase Hosting and Firestore rules when you are ready:
 
 ```sh
 npm run build
- npm run build
-firebase deploy --only hosting,firestore:rules,storage
+firebase deploy --only hosting,firestore:rules
 ```
 
 ## Admin news publishing
 
 1. In the Firebase project configured in `firebase-applet-config.json`, enable **Email/Password** under Authentication sign-in providers and create the authorized staff accounts. The dashboard does not provide public account registration.
 2. Ensure Firestore rules from `firestore.rules` are deployed. Publishing requires those rules to be active.
-3. Enable Firebase Cloud Storage for the project and deploy `storage.rules` with `firebase deploy --only storage`. Cover uploads require the default Storage bucket; externally hosted image URLs do not. Storage rules use Firestore admin records, so Firebase may prompt you to enable access between Storage and Firestore when deploying them.
+3. Cover image file uploads are saved by the Hostinger Node.js server, not Firebase Cloud Storage. No Firebase Storage bucket or paid Storage plan is needed. You can also use a public HTTPS image URL.
 4. Open **Admin login & publishing** in the site footer, or choose **Admin login & publish news** on the Stories and News page.
 5. Sign in with a primary admin account configured in `src/context/DamContext.tsx` for immediate dashboard access; primary admins do not need email verification. Other staff accounts must have a verified email and be authorized by a primary admin, who can grant editor access to additional Firebase Auth UIDs from the dashboard.
-6. In **Update News & Stories**, choose a format and language, enter the headline, image alt text, and article body, then provide an image URL or upload a JPEG, PNG, or WebP cover image (up to 5 MB) before selecting **Publish post**.
+6. In **Update News & Stories**, choose a format and language, enter the headline, image alt text, and article body, then provide an image URL or upload a JPEG, PNG, or WebP cover image (up to 5 MB) to Hostinger before selecting **Publish post**.
 
 Published stories are saved in Firestore and appear on the home page and in the Stories and News section. Story format filters include stories, audio, video, and Easy Read reports. Sign in to the dashboard to edit or remove published news. Firestore is the source of truth: if there are no published documents, the site shows no stories or events until the admin publishes content or uses **Sync starter news & events** to copy the starter items into Firestore.
+
+### Hostinger cover image uploads
+
+The upload endpoint is part of `server.js`. Hostinger must run this project as a Node.js app; a static-only site cannot receive uploads. Configure the app to install dependencies, run `npm run build`, and start with `npm start`. The server stores files in `uploads/story-covers` by default and serves them under `/uploads`. Set `UPLOAD_DIR` to a writable persistent directory in Hostinger if the app's deployment directory is not persistent.
+
+Set these Node app environment variables in Hostinger:
+
+- `PUBLIC_BASE_URL`: the public HTTPS origin for the Node app, such as `https://www.example.com`.
+- `APP_ORIGINS`: comma-separated allowed frontend origins. If the frontend and API share a domain, this can be empty. If the frontend is hosted separately, add its exact HTTPS origin here.
+- `VITE_STORY_UPLOAD_API_URL`: only when building a frontend hosted on a different origin; set it to the Hostinger Node app's HTTPS origin before running `npm run build`. Leave it empty for a same-origin frontend.
+
+The endpoint validates Firebase ID tokens and checks non-primary editors against their own `admins/{uid}` record using Firestore security rules. It does not need a Firebase service-account key. If the frontend is on Firebase Hosting and the upload API is on Hostinger, rebuild and deploy the frontend with `VITE_STORY_UPLOAD_API_URL` set; Firebase Hosting deploys do not update Hostinger.
 
 ## Donations and Paystack
 

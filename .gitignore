@@ -6,6 +6,7 @@ build/
 dist/
 coverage/
 /functions/lib/
+/uploads/
 .DS_Store
 *.log
 .env*

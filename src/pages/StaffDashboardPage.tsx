@@ -33,16 +33,12 @@ function getStorySaveErrorMessage(error: unknown): string {
       ? error.code
       : '';
 
-  if (code === 'storage/unauthorized') {
-    return 'Cover image upload was denied. Confirm Storage rules are deployed and your account is authorized.';
-  }
-  if (code === 'storage/bucket-not-found') {
-    return 'Cloud Storage is not enabled for this Firebase project.';
-  }
-  if (error instanceof Error && error.message.startsWith('Choose a JPEG')) {
-    return error.message;
-  }
-  if (error instanceof Error && error.message.startsWith('Cover images must')) {
+  if (
+    error instanceof Error &&
+    /^(Choose a JPEG|Cover images must|Cover image upload|Cover image uploads|Hostinger cover uploads|Hostinger upload service|The Hostinger upload service|This site is not allowed|Could not connect to the Hostinger upload service|Editorial access|The selected file|Could not save the cover image|Hostinger returned)/.test(
+      error.message
+    )
+  ) {
     return error.message;
   }
   return 'Unable to save story. Please try again.';
@@ -334,7 +330,7 @@ export function StaffDashboardPage() {
     let uploadedCover: UploadedStoryCover | null = null;
     try {
       if (coverImageFile && user) {
-        uploadedCover = await uploadStoryCover(coverImageFile, user.uid);
+        uploadedCover = await uploadStoryCover(coverImageFile);
       }
       const payload = {
         formatLabel,
@@ -1004,7 +1000,7 @@ export function StaffDashboardPage() {
                       htmlFor="post-cover-file"
                       className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
                     >
-                      Or upload a cover image
+                      Or upload a cover image to Hostinger
                     </label>
                     <input
                       ref={coverImageInputRef}
@@ -1036,7 +1032,7 @@ export function StaffDashboardPage() {
                       className="w-full min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md file:mr-md file:min-h-10 file:px-md file:py-xs file:border-0 file:rounded file:bg-blue-900 file:text-white"
                     />
                     <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                      JPEG, PNG, or WebP up to 5 MB. A selected file takes precedence over the URL.
+                      JPEG, PNG, or WebP up to 5 MB. Selected files are stored on Hostinger and take precedence over the URL.
                       If neither is provided, the format’s default cover is used.
                       File uploads happen on publish; drafts save image URLs only.
                     </p>
