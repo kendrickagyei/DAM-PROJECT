@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { app, detectCoverImage, isBootstrappedAdmin } from '../server.js';
 
 let server;
 let baseUrl;
+let app;
+let detectCoverImage;
+let isBootstrappedAdmin;
 
 before(async () => {
+  process.env.START_SERVER = '0';
+  ({ app, detectCoverImage, isBootstrappedAdmin } = await import('../server.js'));
   server = app.listen(0);
   await new Promise((resolve, reject) => {
     server.once('listening', resolve);

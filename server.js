@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import multer from 'multer';
 import { getApps, initializeApp } from 'firebase-admin/app';
@@ -259,7 +259,7 @@ app.use((error, _req, res, _next) => {
 const port = process.env.PORT || 3000;
 export { app, detectCoverImage, isBootstrappedAdmin };
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+if (process.env.START_SERVER !== '0') {
   app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
   });
