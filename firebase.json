@@ -17,6 +17,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
+    "site": "dam-project-65815",
     "public": "dist",
     "ignore": [
       "firebase.json",
