@@ -12,12 +12,53 @@ import {
   getFirestore,
 } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
+import {
+  deleteObject,
+  getDownloadURL,
+  getStorage,
+  ref,
+  uploadBytes,
+} from 'firebase/storage';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+export const storage = getStorage(app);
 export const functions = getFunctions(app, 'us-central1');
+
+export const MAX_STORY_COVER_SIZE_BYTES = 5 * 1024 * 1024;
+const STORY_COVER_CONTENT_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+export interface UploadedStoryCover {
+  downloadUrl: string;
+  storagePath: string;
+}
+
+export async function uploadStoryCover(file: File, userId: string): Promise<UploadedStoryCover> {
+  if (!STORY_COVER_CONTENT_TYPES.has(file.type)) {
+    throw new Error('Choose a JPEG, PNG, or WebP image.');
+  }
+  if (file.size > MAX_STORY_COVER_SIZE_BYTES) {
+    throw new Error('Cover images must be 5 MB or smaller.');
+  }
+
+  const extension = file.type === 'image/jpeg' ? 'jpg' : file.type.slice('image/'.length);
+  const imageRef = ref(storage, `story-covers/${userId}/${crypto.randomUUID()}.${extension}`);
+  const uploaded = await uploadBytes(imageRef, file, {
+    contentType: file.type,
+    cacheControl: 'public,max-age=31536000',
+  });
+
+  return {
+    downloadUrl: await getDownloadURL(uploaded.ref),
+    storagePath: uploaded.ref.fullPath,
+  };
+}
+
+export async function deleteStoryCover(storagePath: string): Promise<void> {
+  await deleteObject(ref(storage, storagePath));
+}
 
 void isSupported()
   .then((supported) => {

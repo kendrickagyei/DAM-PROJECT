@@ -30,7 +30,13 @@ service cloud.firestore {
 
     // The primary admin is provisioned directly in Firebase Auth.
     function isBootstrappedAdmin() {
-      return isSignedIn() && request.auth.token.email == 'agyeikendrick9@gmail.com';
+      return isSignedIn() && (
+        request.auth.token.email == 'agyeikendrick9@gmail.com' ||
+        (
+          request.auth.uid == 'F1IjYBAu04To8SpokmEWxau9kje2' &&
+          request.auth.token.email == 'ephraimoraccatetteh@gmail.com'
+        )
+      );
     }
 
     function isVerifiedOrBootstrappedAdmin() {
@@ -119,14 +125,15 @@ service cloud.firestore {
         'ownerUid', 'createdAt', 'updatedAt'
       ]) &&
       data.keys().hasOnly([
-        'id', 'format', 'language', 'title', 'altText', 'body', 'savedAt',
-        'ownerUid', 'createdAt', 'updatedAt'
+        'id', 'format', 'language', 'title', 'altText', 'imageUrl', 'body',
+        'savedAt', 'ownerUid', 'createdAt', 'updatedAt'
       ]) &&
       isValidId(data.id) &&
       data.format in ['story', 'audio', 'video', 'report'] &&
       data.language is string && data.language.size() >= 1 && data.language.size() <= 60 &&
       data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
       data.altText is string && data.altText.size() <= 300 &&
+      (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000)) &&
       data.body is string && data.body.size() <= 10000 &&
       data.savedAt is string && data.savedAt.size() >= 1 && data.savedAt.size() <= 40 &&
       isValidId(data.ownerUid) &&
@@ -234,7 +241,8 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly([
-          'format', 'language', 'title', 'altText', 'body', 'savedAt', 'updatedAt'
+          'format', 'language', 'title', 'altText', 'imageUrl', 'body',
+          'savedAt', 'updatedAt'
         ]);
       allow delete: if isVerifiedOrBootstrappedAdmin() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
     }

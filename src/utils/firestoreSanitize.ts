@@ -100,6 +100,9 @@ export function buildFirestoreDraftFields(draft: StoryDraft) {
     language: clampNonEmpty(draft.language, 60, 'English (Plain language)'),
     title: clampNonEmpty(draft.title, 120, 'Untitled draft'),
     altText: clampStr(draft.altText, 300),
+    ...(draft.imageUrl?.trim()
+      ? { imageUrl: clampNonEmpty(draft.imageUrl, 1000, '') }
+      : {}),
     body: clampStr(draft.body, 10000),
     savedAt: clampNonEmpty(draft.savedAt, 40, 'Dec 3, 2026'),
   };

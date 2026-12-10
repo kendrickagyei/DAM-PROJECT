@@ -15,6 +15,7 @@ import {
   getDocs,
   onSnapshot,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -60,7 +61,19 @@ import {
   sanitizeId,
 } from '../utils/firestoreSanitize';
 
-export const BOOTSTRAPPED_ADMIN_EMAIL = 'agyeikendrick9@gmail.com';
+const BOOTSTRAPPED_ADMIN_IDENTITIES = [
+  { email: 'agyeikendrick9@gmail.com' },
+  {
+    email: 'ephraimoraccatetteh@gmail.com',
+    uid: 'F1IjYBAu04To8SpokmEWxau9kje2',
+  },
+] as const;
+
+function isBootstrappedAdminUser(user: User): boolean {
+  return BOOTSTRAPPED_ADMIN_IDENTITIES.some(
+    (admin) => user.email === admin.email && (!('uid' in admin) || user.uid === admin.uid)
+  );
+}
 
 interface NavigateOptions {
   storyId?: string;
@@ -90,6 +103,7 @@ export interface PublishStoryInput {
   language: string;
   title: string;
   altText: string;
+  imageUrl?: string;
   body: string;
 }
 
@@ -244,7 +258,10 @@ function buildStoryItemFromInput(
           : format === 'report'
             ? 'Easy Read'
             : 'Plain language',
-    imageUrl: existing?.imageUrl ?? getFallbackImageForFormat(format),
+    imageUrl:
+      input.imageUrl !== undefined
+        ? input.imageUrl.trim() || getFallbackImageForFormat(format)
+        : existing?.imageUrl ?? getFallbackImageForFormat(format),
     imageAlt: input.altText.trim(),
     imageCaption:
       existing?.imageCaption ??
@@ -402,9 +419,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
     throw fatalError;
   }
 
-  const isBootstrappedAdmin = Boolean(
-    user && user.email === BOOTSTRAPPED_ADMIN_EMAIL
-  );
+  const isBootstrappedAdmin = Boolean(user && isBootstrappedAdminUser(user));
 
   // Startup connection check
   useEffect(() => {
@@ -427,7 +442,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      if (nextUser.email === BOOTSTRAPPED_ADMIN_EMAIL) {
+      if (isBootstrappedAdminUser(nextUser)) {
         setIsAdmin(true);
         setAuthReady(true);
         return;
@@ -596,6 +611,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
                 language: String(data.language ?? 'English (Plain language)'),
                 title: String(data.title ?? 'Untitled draft'),
                 altText: String(data.altText ?? ''),
+                imageUrl: String(data.imageUrl ?? ''),
                 body: String(data.body ?? ''),
                 savedAt: String(data.savedAt ?? 'Dec 3, 2026'),
               };
@@ -1034,6 +1050,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         language: input.language,
         title: input.title.trim() || 'Untitled draft',
         altText: input.altText.trim(),
+        ...(input.imageUrl?.trim() ? { imageUrl: input.imageUrl.trim() } : {}),
         body: input.body.trim(),
         savedAt: 'Dec 3, 2026',
       };
@@ -1231,14 +1248,30 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
       if (!isBootstrappedAdmin) {
         throw new Error('Only the primary DAM administrator can add staff editors.');
       }
-      const safeUid = sanitizeId(targetUid, 'editor');
+      const safeUid = targetUid.trim();
+      if (!/^[a-zA-Z0-9_-]{1,128}$/.test(safeUid)) {
+        throw new Error('Enter a valid Firebase Authentication user UID.');
+      }
       const path = `admins/${safeUid}`;
       try {
-        await setDoc(doc(db, 'admins', safeUid), {
-          uid: safeUid,
-          displayName: displayName.trim().slice(0, 80) || 'DAM Staff Editor',
-          role: 'editor',
-          createdAt: serverTimestamp(),
+        const adminRef = doc(db, 'admins', safeUid);
+        const safeDisplayName = displayName.trim().slice(0, 80) || 'DAM Staff Editor';
+        await runTransaction(db, async (transaction) => {
+          const adminSnapshot = await transaction.get(adminRef);
+          if (adminSnapshot.exists()) {
+            transaction.update(adminRef, {
+              displayName: safeDisplayName,
+              role: 'editor',
+            });
+            return;
+          }
+
+          transaction.set(adminRef, {
+            uid: safeUid,
+            displayName: safeDisplayName,
+            role: 'editor',
+            createdAt: serverTimestamp(),
+          });
         });
       } catch (error) {
         handleFirestoreError(error, OperationType.CREATE, path);

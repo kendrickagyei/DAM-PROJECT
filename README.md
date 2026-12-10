@@ -37,16 +37,18 @@ Build and deploy Hosting and Firestore rules when you are ready:
 
 ```sh
 npm run build
-firebase deploy --only hosting,firestore:rules
+ npm run build
+firebase deploy --only hosting,firestore:rules,storage
 ```
 
 ## Admin news publishing
 
 1. In the Firebase project configured in `firebase-applet-config.json`, enable **Email/Password** under Authentication sign-in providers and create the authorized staff accounts. The dashboard does not provide public account registration.
 2. Ensure Firestore rules from `firestore.rules` are deployed. Publishing requires those rules to be active.
-3. Open **Admin login & publishing** in the site footer, or choose **Admin login & publish news** on the Stories and News page.
-4. Sign in with the primary admin email configured in `src/context/DamContext.tsx` for immediate dashboard access; that account does not need email verification. Other staff accounts must have a verified email and be authorized by the primary admin, who can grant editor access to additional Firebase Auth UIDs from the dashboard.
-5. In **Update News & Stories**, choose a format and language, enter the headline, image alt text, and article body, then select **Publish post**.
+3. Enable Firebase Cloud Storage for the project and deploy `storage.rules` with `firebase deploy --only storage`. Cover uploads require the default Storage bucket; externally hosted image URLs do not. Storage rules use Firestore admin records, so Firebase may prompt you to enable access between Storage and Firestore when deploying them.
+4. Open **Admin login & publishing** in the site footer, or choose **Admin login & publish news** on the Stories and News page.
+5. Sign in with a primary admin account configured in `src/context/DamContext.tsx` for immediate dashboard access; primary admins do not need email verification. Other staff accounts must have a verified email and be authorized by a primary admin, who can grant editor access to additional Firebase Auth UIDs from the dashboard.
+6. In **Update News & Stories**, choose a format and language, enter the headline, image alt text, and article body, then provide an image URL or upload a JPEG, PNG, or WebP cover image (up to 5 MB) before selecting **Publish post**.
 
 Published stories are saved in Firestore and appear on the home page and in the Stories and News section. Story format filters include stories, audio, video, and Easy Read reports. Sign in to the dashboard to edit or remove published news. Firestore is the source of truth: if there are no published documents, the site shows no stories or events until the admin publishes content or uses **Sync starter news & events** to copy the starter items into Firestore.
 

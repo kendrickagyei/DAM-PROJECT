@@ -1,9 +1,52 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StaffHeader } from '../components/StaffHeader';
 import { useDam } from '../context/DamContext';
+import {
+  deleteStoryCover,
+  MAX_STORY_COVER_SIZE_BYTES,
+  uploadStoryCover,
+  type UploadedStoryCover,
+} from '../firebase';
 import { EventItem, StoryItem } from '../types';
 
 type DashboardTab = 'stories' | 'events';
+
+const ALLOWED_COVER_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+function isValidCoverImageUrl(value: string): boolean {
+  if (value.startsWith('/') && !value.startsWith('//')) return true;
+
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function getStorySaveErrorMessage(error: unknown): string {
+  const code =
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    typeof error.code === 'string'
+      ? error.code
+      : '';
+
+  if (code === 'storage/unauthorized') {
+    return 'Cover image upload was denied. Confirm Storage rules are deployed and your account is authorized.';
+  }
+  if (code === 'storage/bucket-not-found') {
+    return 'Cloud Storage is not enabled for this Firebase project.';
+  }
+  if (error instanceof Error && error.message.startsWith('Choose a JPEG')) {
+    return error.message;
+  }
+  if (error instanceof Error && error.message.startsWith('Cover images must')) {
+    return error.message;
+  }
+  return 'Unable to save story. Please try again.';
+}
 
 export function StaffDashboardPage() {
   const {
@@ -53,6 +96,10 @@ export function StaffDashboardPage() {
   const [language, setLanguage] = useState('English (Plain language)');
   const [title, setTitle] = useState('');
   const [altText, setAltText] = useState('');
+  const [coverImageUrl, setCoverImageUrl] = useState('');
+  const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
+  const [coverImagePreviewUrl, setCoverImagePreviewUrl] = useState<string | null>(null);
+  const [coverPreviewFailed, setCoverPreviewFailed] = useState(false);
   const [body, setBody] = useState('');
   const [storyStatus, setStoryStatus] = useState<string | null>(null);
   const [storyError, setStoryError] = useState<string | null>(null);
@@ -78,11 +125,26 @@ export function StaffDashboardPage() {
 
   const titleRef = useRef<HTMLInputElement>(null);
   const eventTitleRef = useRef<HTMLInputElement>(null);
+  const coverImageInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!coverImageFile) {
+      setCoverImagePreviewUrl(null);
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(coverImageFile);
+    setCoverImagePreviewUrl(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [coverImageFile]);
 
   const openBarriers = useMemo(
     () => barrierReports.filter((b) => b.status === 'open'),
     [barrierReports]
   );
+  const coverPreviewSrc = coverImageFile
+    ? coverImagePreviewUrl
+    : coverImageUrl.trim() || null;
 
   const checks = useMemo(() => {
     const hasAlt = altText.trim().length >= 8;
@@ -172,7 +234,26 @@ export function StaffDashboardPage() {
       setShowAddEditor(false);
     } catch (err) {
       console.error('Editor authorization failed:', err);
-      setFirebaseError('Could not authorize this editor. Please try again.');
+      if (err instanceof Error && err.message.startsWith('Enter a valid Firebase')) {
+        setFirebaseError(err.message);
+      } else if (
+        err instanceof Error &&
+        err.message.startsWith('Only the primary DAM administrator')
+      ) {
+        setFirebaseError(
+          'Only a configured primary admin can grant editor access.'
+        );
+      } else {
+        const errorMessage = err instanceof Error ? err.message : String(err);
+        const isPermissionDenied =
+          errorMessage.includes('permission-denied') ||
+          errorMessage.toLowerCase().includes('missing or insufficient permissions');
+        setFirebaseError(
+          isPermissionDenied
+            ? 'Firestore denied this change. Sign in with the configured primary admin account and verify that the latest Firestore rules are deployed.'
+            : 'Could not authorize this editor. Confirm that the Firebase Auth UID is correct and try again.'
+        );
+      }
     }
   };
 
@@ -182,6 +263,10 @@ export function StaffDashboardPage() {
     setLanguage('English (Plain language)');
     setTitle('');
     setAltText('');
+    setCoverImageUrl('');
+    setCoverImageFile(null);
+    setCoverPreviewFailed(false);
+    if (coverImageInputRef.current) coverImageInputRef.current.value = '';
     setBody('');
   };
 
@@ -200,6 +285,10 @@ export function StaffDashboardPage() {
     setLanguage(story.language || 'English (Plain language)');
     setTitle(story.title);
     setAltText(story.imageAlt);
+    setCoverImageUrl(story.imageUrl);
+    setCoverImageFile(null);
+    setCoverPreviewFailed(false);
+    if (coverImageInputRef.current) coverImageInputRef.current.value = '';
     setBody(story.paragraphs.join('\n\n'));
     setStoryStatus(null);
     setStoryError(null);
@@ -224,13 +313,40 @@ export function StaffDashboardPage() {
       setStoryStatus(null);
       return;
     }
+    if (!coverImageFile && coverImageUrl.trim() && !isValidCoverImageUrl(coverImageUrl.trim())) {
+      setStoryError('Enter an HTTPS image URL or a site-relative path.');
+      setStoryStatus(null);
+      return;
+    }
+    if (!coverImageFile && coverImageUrl.trim().length > 1000) {
+      setStoryError('Keep the cover image URL under 1,000 characters.');
+      setStoryStatus(null);
+      return;
+    }
+    if (coverImageFile && (!user || !isAdmin)) {
+      setStoryError('Sign in with an authorized DAM account to upload a cover image.');
+      setStoryStatus(null);
+      return;
+    }
 
     setStoryBusy(true);
     setStoryError(null);
+    let uploadedCover: UploadedStoryCover | null = null;
     try {
-      const payload = { formatLabel, language, title, altText, body };
+      if (coverImageFile && user) {
+        uploadedCover = await uploadStoryCover(coverImageFile, user.uid);
+      }
+      const payload = {
+        formatLabel,
+        language,
+        title,
+        altText,
+        body,
+        imageUrl: uploadedCover?.downloadUrl ?? coverImageUrl.trim(),
+      };
       if (editingStoryId) {
         const updated = await updateStory(editingStoryId, payload);
+        uploadedCover = null;
         setLastPublishedId(updated.id);
         setStoryStatus(
           isAdmin
@@ -239,6 +355,7 @@ export function StaffDashboardPage() {
         );
       } else {
         const created = await publishStory(payload);
+        uploadedCover = null;
         setLastPublishedId(created.id);
         setStoryStatus(
           isAdmin
@@ -249,7 +366,14 @@ export function StaffDashboardPage() {
       resetStoryForm();
     } catch (err) {
       console.error('Story save failed:', err);
-      setStoryError('Unable to save story. Please try again.');
+      if (uploadedCover) {
+        try {
+          await deleteStoryCover(uploadedCover.storagePath);
+        } catch (cleanupError) {
+          console.error('Unable to remove the unused cover image:', cleanupError);
+        }
+      }
+      setStoryError(getStorySaveErrorMessage(err));
     } finally {
       setStoryBusy(false);
     }
@@ -258,22 +382,48 @@ export function StaffDashboardPage() {
   const handleSaveDraft = async () => {
     setStoryError(null);
     setLastPublishedId(null);
+    if (coverImageFile) {
+      setStoryError(
+        'Cover files upload when you publish. Save a draft with an image URL, or publish to upload this file.'
+      );
+      setStoryStatus(null);
+      return;
+    }
+    if (coverImageUrl.trim() && !isValidCoverImageUrl(coverImageUrl.trim())) {
+      setStoryError('Enter an HTTPS image URL or a site-relative path.');
+      setStoryStatus(null);
+      return;
+    }
+    if (coverImageUrl.trim().length > 1000) {
+      setStoryError('Keep the cover image URL under 1,000 characters.');
+      setStoryStatus(null);
+      return;
+    }
+
+    setStoryBusy(true);
+    setStoryStatus(null);
     try {
+      const draftHasCover = Boolean(coverImageUrl.trim());
       await saveDraft({
         formatLabel,
         language,
         title,
         altText,
         body,
+        imageUrl: coverImageUrl.trim(),
       });
       setStoryStatus(
         user
-          ? 'Draft saved to your workspace.'
+          ? draftHasCover
+            ? 'Draft saved to your workspace with its cover image.'
+            : 'Draft saved to your workspace.'
           : 'Draft saved locally in your browser.'
       );
     } catch (err) {
       console.error('Draft save failed:', err);
-      setStoryError('Unable to save draft. Please try again.');
+      setStoryError(getStorySaveErrorMessage(err));
+    } finally {
+      setStoryBusy(false);
     }
   };
 
@@ -281,12 +431,17 @@ export function StaffDashboardPage() {
     language: string;
     title: string;
     altText: string;
+    imageUrl?: string;
     body: string;
   }) => {
     setEditingStoryId(null);
     setLanguage(draft.language);
     setTitle(draft.title === 'Untitled draft' ? '' : draft.title);
     setAltText(draft.altText);
+    setCoverImageUrl(draft.imageUrl ?? '');
+    setCoverImageFile(null);
+    setCoverPreviewFailed(false);
+    if (coverImageInputRef.current) coverImageInputRef.current.value = '';
     setBody(draft.body);
     setStoryStatus(null);
     setStoryError(null);
@@ -823,6 +978,101 @@ export function StaffDashboardPage() {
                     />
                   </div>
 
+                  <div className="flex flex-col gap-sm">
+                    <label
+                      htmlFor="post-cover-url"
+                      className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      Cover image URL (optional)
+                    </label>
+                    <input
+                      id="post-cover-url"
+                      type="url"
+                      value={coverImageUrl}
+                      disabled={storyBusy}
+                      onChange={(event) => {
+                        setCoverImageUrl(event.target.value);
+                        setCoverImageFile(null);
+                        if (coverImageInputRef.current) coverImageInputRef.current.value = '';
+                        setCoverPreviewFailed(false);
+                        setStoryError(null);
+                      }}
+                      placeholder="https://example.com/cover-image.jpg"
+                      className="w-full min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md"
+                    />
+                    <label
+                      htmlFor="post-cover-file"
+                      className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      Or upload a cover image
+                    </label>
+                    <input
+                      ref={coverImageInputRef}
+                      id="post-cover-file"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={storyBusy}
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
+                        if (!file) return;
+                        if (!ALLOWED_COVER_IMAGE_TYPES.has(file.type)) {
+                          setCoverImageFile(null);
+                          setCoverPreviewFailed(false);
+                          setStoryError('Choose a JPEG, PNG, or WebP image.');
+                          event.currentTarget.value = '';
+                          return;
+                        }
+                        if (file.size > MAX_STORY_COVER_SIZE_BYTES) {
+                          setCoverImageFile(null);
+                          setCoverPreviewFailed(false);
+                          setStoryError('Cover images must be 5 MB or smaller.');
+                          event.currentTarget.value = '';
+                          return;
+                        }
+                        setCoverImageFile(file);
+                        setCoverPreviewFailed(false);
+                        setStoryError(null);
+                      }}
+                      className="w-full min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md file:mr-md file:min-h-10 file:px-md file:py-xs file:border-0 file:rounded file:bg-blue-900 file:text-white"
+                    />
+                    <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                      JPEG, PNG, or WebP up to 5 MB. A selected file takes precedence over the URL.
+                      If neither is provided, the format’s default cover is used.
+                      File uploads happen on publish; drafts save image URLs only.
+                    </p>
+                    {coverImageFile && (
+                      <button
+                        type="button"
+                        disabled={storyBusy}
+                        onClick={() => {
+                          setCoverImageFile(null);
+                          if (coverImageInputRef.current) coverImageInputRef.current.value = '';
+                          setCoverPreviewFailed(false);
+                        }}
+                        className="self-start min-h-10 font-label text-label-sm text-light-link dark:text-dark-link hover:underline hc-link"
+                      >
+                        Remove selected file
+                      </button>
+                    )}
+                    {coverPreviewSrc &&
+                      (coverPreviewFailed ? (
+                        <p
+                          role="status"
+                          className="font-body text-body-sm text-light-error dark:text-dark-error"
+                        >
+                          The cover preview could not be loaded. Check the URL or choose another image.
+                        </p>
+                      ) : (
+                        <img
+                          key={coverPreviewSrc}
+                          src={coverPreviewSrc}
+                          alt={altText.trim() || 'Cover image preview'}
+                          onError={() => setCoverPreviewFailed(true)}
+                          className="w-full max-w-xl aspect-[16/9] object-cover rounded border border-light-border dark:border-dark-border"
+                        />
+                      ))}
+                  </div>
+
                   <div className="flex flex-col gap-xs">
                     <label
                       htmlFor="post-body"
@@ -897,9 +1147,10 @@ export function StaffDashboardPage() {
                     <button
                       type="button"
                       onClick={handleSaveDraft}
-                      className="w-full md:w-auto inline-flex items-center justify-center min-h-12 px-lg py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt transition-colors duration-state-change"
+                      disabled={storyBusy}
+                      className="w-full md:w-auto inline-flex items-center justify-center min-h-12 px-lg py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt transition-colors duration-state-change disabled:opacity-60"
                     >
-                      <span>Save draft</span>
+                      <span>{storyBusy ? 'Saving...' : 'Save draft'}</span>
                     </button>
                   </div>
                 </form>

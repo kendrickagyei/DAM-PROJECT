@@ -6,7 +6,7 @@ export function SiteFooter({ altBackground: _altBackground = true }: { altBackgr
   return (
     <footer
       id="about-footer"
-      className="bg-blue-900 text-white border-t border-dark-border py-2xl md:py-section lg:py-section-lg hc-footer"
+      className="bg-dark-surface text-white border-t border-dark-border py-2xl md:py-section lg:py-section-lg hc-footer"
     >
       <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-xl gap-y-2xl lg:gap-y-xl items-start">
         <div className="flex flex-col items-start gap-xs min-w-0">

@@ -107,6 +107,7 @@ export interface StoryDraft {
   language: string;
   title: string;
   altText: string;
+  imageUrl?: string;
   body: string;
   savedAt: string;
 }

@@ -1,0 +1,38 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isBootstrappedAdmin() {
+      return request.auth != null &&
+        (
+          request.auth.token.email == 'agyeikendrick9@gmail.com' ||
+          (
+            request.auth.uid == 'F1IjYBAu04To8SpokmEWxau9kje2' &&
+            request.auth.token.email == 'ephraimoraccatetteh@gmail.com'
+          )
+        );
+    }
+
+    function isAuthorizedAdmin() {
+      return isBootstrappedAdmin() || (
+        request.auth != null &&
+        request.auth.token.email_verified == true &&
+        firestore.exists(
+          /databases/(default)/documents/admins/$(request.auth.uid)
+        )
+      );
+    }
+
+    match /story-covers/{adminUid}/{imageName} {
+      allow read: if true;
+      allow write: if isAuthorizedAdmin() &&
+        request.auth.uid == adminUid &&
+        (
+          request.resource == null ||
+          (
+            request.resource.size <= 5 * 1024 * 1024 &&
+            request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp']
+          )
+        );
+    }
+  }
+}
