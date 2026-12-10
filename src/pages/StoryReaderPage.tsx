@@ -68,16 +68,20 @@ export function StoryReaderPage() {
     <article className="bg-light-surface dark:bg-dark-surface py-2xl md:py-section lg:py-section-lg border-b border-light-border dark:border-dark-border hc-surface">
       <div className="max-w-[1200px] mx-auto px-lg md:px-pad-40 lg:px-3xl flex flex-col gap-xl">
         <div className="flex flex-col gap-md max-w-[48rem]">
-          <button
-            type="button"
-            onClick={() => navigate('stories')}
+          <a
+            href="/?page=stories"
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              navigate('stories');
+            }}
             className="inline-flex items-center gap-xs min-h-12 self-start font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link"
           >
             <span className="material-symbols-outlined text-lg" aria-hidden="true">
               arrow_back
             </span>
             <span>Back to all stories</span>
-          </button>
+          </a>
 
           <div className="flex flex-wrap items-center gap-md">
             <span

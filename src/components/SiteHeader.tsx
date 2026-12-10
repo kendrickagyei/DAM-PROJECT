@@ -37,7 +37,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="inline-flex items-center gap-sm min-h-12 h-12 min-w-0 rounded pl-0 pr-xs text-left shrink-0"
+            className="inline-flex items-center gap-sm min-h-12 h-12 min-w-0 rounded pl-0 pr-xs text-left shrink-0 cursor-pointer"
             aria-label="Disability Advocacy Movement Home"
           >
             <SafeImage
@@ -63,7 +63,7 @@ export function SiteHeader() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="primary-nav"
-              className="md:hidden inline-flex items-center justify-center gap-xs min-h-12 h-12 min-w-12 px-2.5 sm:px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm sm:text-label-lg whitespace-nowrap shrink-0"
+              className="md:hidden inline-flex items-center justify-center gap-xs min-h-12 h-12 min-w-12 px-2.5 sm:px-md py-sm rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm sm:text-label-lg whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">
                 {mobileMenuOpen ? 'close' : 'menu'}
@@ -78,7 +78,7 @@ export function SiteHeader() {
                   ? handleNavClick('home', 'get-involved')
                   : handleNavClick('about', 'donate')
               }
-              className="inline-flex items-center justify-center gap-xs min-h-12 h-12 min-w-12 px-2.5 sm:px-md lg:px-lg py-sm rounded border border-transparent bg-orange-600 text-paper font-label text-label-sm sm:text-label-lg md:text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-xs min-h-12 h-12 min-w-12 px-2.5 sm:px-md lg:px-lg py-sm rounded border border-transparent bg-orange-600 text-paper font-label text-label-sm sm:text-label-lg md:text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">
                 volunteer_activism
@@ -109,7 +109,7 @@ export function SiteHeader() {
                     isCurrent
                       ? 'bg-light-surface-alt dark:bg-dark-surface-alt text-light-primary dark:text-dark-primary border border-light-border dark:border-dark-border'
                       : 'border border-transparent text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt'
-                  }`}
+                  } cursor-pointer`}
                 >
                   <span>{item.label}</span>
                 </button>

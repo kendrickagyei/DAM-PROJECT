@@ -69,6 +69,22 @@ interface NavigateOptions {
   eventTitle?: string;
 }
 
+const PAGE_BY_QUERY_VALUE: Record<string, PageId> = {
+  home: 'home',
+  stories: 'stories',
+  story: 'story',
+  campaigns: 'campaigns',
+  events: 'events',
+  resources: 'resources',
+  about: 'about',
+  staff: 'staff',
+};
+
+function getPageFromSearchParams(params: URLSearchParams): PageId {
+  if (params.has('reference')) return 'about';
+  return PAGE_BY_QUERY_VALUE[params.get('page') ?? ''] ?? 'home';
+}
+
 export interface PublishStoryInput {
   formatLabel: string;
   language: string;
@@ -308,14 +324,25 @@ function mapDocToEvent(data: Record<string, unknown>, id: string): EventItem {
 }
 
 export function DamProvider({ children }: { children: React.ReactNode }) {
-  const [currentPage, setCurrentPage] = useState<PageId>(() =>
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('reference')
-      ? 'about'
-      : 'home'
+  const [currentPage, setCurrentPage] = useState<PageId>(() => {
+    if (typeof window === 'undefined') return 'home';
+    return getPageFromSearchParams(new URLSearchParams(window.location.search));
+  });
+  const [activeStoryId, setActiveStoryId] = useState<string>(() =>
+    typeof window === 'undefined'
+      ? INITIAL_STORIES[0].id
+      : new URLSearchParams(window.location.search).get('storyId') || INITIAL_STORIES[0].id
   );
-  const [activeStoryId, setActiveStoryId] = useState<string>(INITIAL_STORIES[0].id);
-  const [selectedCampaignId, setSelectedCampaignId] = useState<string>(INITIAL_CAMPAIGNS[0].id);
-  const [selectedEventTitle, setSelectedEventTitle] = useState<string>(INITIAL_EVENTS[0].selectLabel);
+  const [selectedCampaignId, setSelectedCampaignId] = useState<string>(() =>
+    typeof window === 'undefined'
+      ? INITIAL_CAMPAIGNS[0].id
+      : new URLSearchParams(window.location.search).get('campaignId') || INITIAL_CAMPAIGNS[0].id
+  );
+  const [selectedEventTitle, setSelectedEventTitle] = useState<string>(() =>
+    typeof window === 'undefined'
+      ? INITIAL_EVENTS[0].selectLabel
+      : new URLSearchParams(window.location.search).get('eventTitle') || INITIAL_EVENTS[0].selectLabel
+  );
 
   const [textSize, setTextSizeState] = useState<TextSizePct>(() => {
     try {
@@ -376,7 +403,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
   }
 
   const isBootstrappedAdmin = Boolean(
-    user && user.emailVerified && user.email === BOOTSTRAPPED_ADMIN_EMAIL
+    user && user.email === BOOTSTRAPPED_ADMIN_EMAIL
   );
 
   // Startup connection check
@@ -394,7 +421,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
-      if (!nextUser || !nextUser.emailVerified) {
+      if (!nextUser) {
         setIsAdmin(false);
         setAuthReady(true);
         return;
@@ -402,6 +429,12 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
 
       if (nextUser.email === BOOTSTRAPPED_ADMIN_EMAIL) {
         setIsAdmin(true);
+        setAuthReady(true);
+        return;
+      }
+
+      if (!nextUser.emailVerified) {
+        setIsAdmin(false);
         setAuthReady(true);
         return;
       }
@@ -547,7 +580,8 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
       }
     );
 
-    const unsubDrafts = user.emailVerified
+    const canSyncAccountData = user.emailVerified || isBootstrappedAdmin;
+    const unsubDrafts = canSyncAccountData
       ? onSnapshot(
           query(collection(db, 'drafts'), where('ownerUid', '==', user.uid)),
           (snapshot) => {
@@ -579,12 +613,11 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         )
       : () => {};
 
-    const barriersQuery =
-      user.emailVerified && user.email === BOOTSTRAPPED_ADMIN_EMAIL
-        ? collection(db, 'barrierReports')
-        : query(collection(db, 'barrierReports'), where('reporterUid', '==', user.uid));
+    const barriersQuery = isBootstrappedAdmin
+      ? collection(db, 'barrierReports')
+      : query(collection(db, 'barrierReports'), where('reporterUid', '==', user.uid));
 
-    const unsubBarriers = user.emailVerified
+    const unsubBarriers = canSyncAccountData
       ? onSnapshot(
           barriersQuery,
           (snapshot) => {
@@ -618,7 +651,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
       unsubDrafts();
       unsubBarriers();
     };
-  }, [authReady, user]);
+  }, [authReady, isBootstrappedAdmin, user]);
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${textSize}%`;
@@ -656,6 +689,41 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
     document.title = titles[currentPage];
   }, [currentPage, activeStoryId, stories]);
 
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const params = new URLSearchParams(window.location.search);
+      setCurrentPage(getPageFromSearchParams(params));
+      setActiveStoryId(params.get('storyId') || INITIAL_STORIES[0].id);
+      setSelectedCampaignId(params.get('campaignId') || INITIAL_CAMPAIGNS[0].id);
+      setSelectedEventTitle(params.get('eventTitle') || INITIAL_EVENTS[0].selectLabel);
+
+      const sectionId = params.get('sectionId');
+      window.requestAnimationFrame(() => {
+        const section = sectionId ? document.getElementById(sectionId) : null;
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      });
+    };
+
+    window.addEventListener('popstate', syncFromLocation);
+    return () => window.removeEventListener('popstate', syncFromLocation);
+  }, []);
+
+  useEffect(() => {
+    const sectionId = new URLSearchParams(window.location.search).get('sectionId');
+    if (!sectionId) return;
+
+    window.requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  }, []);
+
   const setTextSize = useCallback((size: TextSizePct) => {
     setTextSizeState(size);
   }, []);
@@ -675,6 +743,27 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
       setSelectedEventTitle(options.eventTitle);
     }
     setCurrentPage(page);
+
+    const url = new URL(window.location.href);
+    if (page === 'home') {
+      url.searchParams.delete('page');
+    } else {
+      url.searchParams.set('page', page);
+    }
+    const routeParams = {
+      storyId: options?.storyId,
+      sectionId: options?.sectionId,
+      campaignId: options?.campaignId,
+      eventTitle: options?.eventTitle,
+    };
+    Object.entries(routeParams).forEach(([key, value]) => {
+      if (value) {
+        url.searchParams.set(key, value);
+      } else {
+        url.searchParams.delete(key);
+      }
+    });
+    window.history.pushState(null, '', url);
 
     window.requestAnimationFrame(() => {
       if (options?.sectionId) {
@@ -776,7 +865,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
 
-      if (user && user.emailVerified) {
+      if (user && (user.emailVerified || isBootstrappedAdmin)) {
         const path = `barrierReports/${reportId}`;
         try {
           await setDoc(doc(db, 'barrierReports', reportId), {
@@ -791,7 +880,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         }
       }
     },
-    [user]
+    [isBootstrappedAdmin, user]
   );
 
   const resolveBarrierReport = useCallback(
@@ -949,7 +1038,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         savedAt: 'Dec 3, 2026',
       };
 
-      if (user && user.emailVerified) {
+      if (user && (user.emailVerified || isBootstrappedAdmin)) {
         const path = `drafts/${draftId}`;
         try {
           await setDoc(doc(db, 'drafts', draftId), {
@@ -970,7 +1059,7 @@ export function DamProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [user]
+    [isBootstrappedAdmin, user]
   );
 
   const createEvent = useCallback(

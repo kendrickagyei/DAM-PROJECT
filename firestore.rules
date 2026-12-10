@@ -28,8 +28,13 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    // The primary admin is provisioned directly in Firebase Auth.
     function isBootstrappedAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'agyeikendrick9@gmail.com';
+      return isSignedIn() && request.auth.token.email == 'agyeikendrick9@gmail.com';
+    }
+
+    function isVerifiedOrBootstrappedAdmin() {
+      return isVerifiedUser() || isBootstrappedAdmin();
     }
 
     function isAdmin() {
@@ -211,16 +216,16 @@ service cloud.firestore {
     }
 
     match /drafts/{draftId} {
-      allow get: if isVerifiedUser() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
-      allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
-      allow create: if isVerifiedUser() &&
+      allow get: if isVerifiedOrBootstrappedAdmin() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedOrBootstrappedAdmin() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedOrBootstrappedAdmin() &&
         isValidId(draftId) &&
         isValidDraft(incoming()) &&
         incoming().id == draftId &&
         incoming().ownerUid == request.auth.uid &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser() &&
+      allow update: if isVerifiedOrBootstrappedAdmin() &&
         isValidId(draftId) &&
         isValidDraft(incoming()) &&
         (existing().ownerUid == request.auth.uid || isAdmin()) &&
@@ -231,13 +236,13 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly([
           'format', 'language', 'title', 'altText', 'body', 'savedAt', 'updatedAt'
         ]);
-      allow delete: if isVerifiedUser() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow delete: if isVerifiedOrBootstrappedAdmin() && isValidId(draftId) && (existing().ownerUid == request.auth.uid || isAdmin());
     }
 
     match /barrierReports/{reportId} {
-      allow get: if isVerifiedUser() && isValidId(reportId) && (existing().reporterUid == request.auth.uid || isAdmin());
-      allow list: if isVerifiedUser() && (existing().reporterUid == request.auth.uid || isBootstrappedAdmin());
-      allow create: if isVerifiedUser() &&
+      allow get: if isVerifiedOrBootstrappedAdmin() && isValidId(reportId) && (existing().reporterUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedOrBootstrappedAdmin() && (existing().reporterUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedOrBootstrappedAdmin() &&
         isValidId(reportId) &&
         isValidBarrierReport(incoming()) &&
         incoming().id == reportId &&
@@ -257,7 +262,7 @@ service cloud.firestore {
     }
 
     match /admins/{adminUid} {
-      allow get: if isVerifiedUser() && isValidId(adminUid) && (request.auth.uid == adminUid || isBootstrappedAdmin());
+      allow get: if isVerifiedOrBootstrappedAdmin() && isValidId(adminUid) && (request.auth.uid == adminUid || isBootstrappedAdmin());
       allow list: if isBootstrappedAdmin();
       allow create: if isBootstrappedAdmin() &&
         isValidId(adminUid) &&

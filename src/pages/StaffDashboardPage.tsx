@@ -534,7 +534,7 @@ export function StaffDashboardPage() {
               </div>
             </div>
 
-            {user && !isAdmin && (
+            {user && authReady && !isAdmin && (
               <p
                 role="status"
                 className="p-md rounded border border-light-border dark:border-dark-border bg-light-surface-alt dark:bg-dark-surface-alt font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
@@ -642,7 +642,7 @@ export function StaffDashboardPage() {
                       ? `The email address for ${user.email || 'this account'} is not verified. Verify it before publishing news.`
                       : `You are signed in as ${user.email || 'a standard account'}. Ask the primary admin to authorize this account to publish news.`
                     : 'Sign in with an authorized email and password to publish news. Published posts appear on the home page and Stories and News section.'
-                  : 'Please wait while we verify your account.'}
+                  : 'Checking your publishing access.'}
               </p>
             </section>
           ) : (
@@ -865,13 +865,17 @@ export function StaffDashboardPage() {
                         <span>{storyStatus}</span>
                       </span>
                       {lastPublishedId && (
-                        <button
-                          type="button"
-                          onClick={() => navigate('story', { storyId: lastPublishedId })}
-                          className="font-label text-label-sm text-light-link dark:text-dark-link hover:underline hc-link"
+                        <a
+                          href={`/?page=story&storyId=${encodeURIComponent(lastPublishedId)}`}
+                          onClick={(event) => {
+                            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            navigate('story', { storyId: lastPublishedId });
+                          }}
+                          className="font-label text-label-sm text-light-link dark:text-dark-link hover:underline hc-link cursor-pointer"
                         >
                           View published story
-                        </button>
+                        </a>
                       )}
                     </div>
                   )}
@@ -1069,13 +1073,17 @@ export function StaffDashboardPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-sm shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => navigate('story', { storyId: story.id })}
-                          className="inline-flex items-center justify-center min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt"
+                        <a
+                          href={`/?page=story&storyId=${encodeURIComponent(story.id)}`}
+                          onClick={(event) => {
+                            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            navigate('story', { storyId: story.id });
+                          }}
+                          className="inline-flex items-center justify-center min-h-12 px-md py-sm rounded border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt cursor-pointer"
                         >
                           <span>View</span>
-                        </button>
+                        </a>
                         <button
                           type="button"
                           onClick={() => handleStartEditStory(story)}
@@ -1325,16 +1333,17 @@ export function StaffDashboardPage() {
                   <h2 className="font-headline text-headline-md text-light-primary dark:text-dark-primary">
                     Published upcoming events
                   </h2>
-                  <button
-                    type="button"
-                    onClick={() => navigate('events')}
-                    className="inline-flex items-center gap-xs min-h-12 font-label text-label-sm text-light-link dark:text-dark-link hover:underline hc-link"
+                  <a
+                    href="/?page=events"
+                    onClick={(e) => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      e.preventDefault();
+                      navigate('events');
+                    }}
+                    className="inline-flex items-center gap-xs min-h-12 font-label text-label-sm text-light-link dark:text-dark-link hover:underline hc-link cursor-pointer"
                   >
-                    <span>View calendar</span>
-                    <span className="material-symbols-outlined text-base" aria-hidden="true">
-                      arrow_forward
-                    </span>
-                  </button>
+                    View calendar
+                  </a>
                 </div>
 
                 {events.length === 0 ? (

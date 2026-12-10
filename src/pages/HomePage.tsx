@@ -174,25 +174,30 @@ export function HomePage() {
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary">
               Latest from the movement
             </h2>
-            <button
-              type="button"
-              onClick={() => navigate('stories')}
-              className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0"
+            <a
+              href="/?page=stories"
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate('stories');
+              }}
+              className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>View all stories</span>
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                arrow_forward
-              </span>
-            </button>
+              View all stories
+            </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
             {/* Featured Post */}
             {featuredStory && (
-              <button
-                type="button"
-                onClick={() => navigate('story', { storyId: featuredStory.id })}
-                className="lg:col-span-6 block w-full group text-left rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface overflow-hidden"
+              <a
+                href={`/?page=story&storyId=${encodeURIComponent(featuredStory.id)}`}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  navigate('story', { storyId: featuredStory.id });
+                }}
+                className="lg:col-span-6 block w-full group text-left rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface overflow-hidden cursor-pointer"
               >
                 <span className="grid grid-cols-1 md:grid-cols-12 lg:flex lg:flex-col w-full h-full items-stretch">
                   <span className="block md:col-span-5 md:h-full lg:h-64 lg:w-full shrink-0">
@@ -232,7 +237,7 @@ export function HomePage() {
                     </span>
                   </span>
                 </span>
-              </button>
+              </a>
             )}
 
             {/* 3 Supporting Post Cards */}
@@ -240,11 +245,15 @@ export function HomePage() {
               {supportingStories.map((story) => {
                 const badge = getStoryBadgeStyle(story.format);
                 return (
-                  <button
+                  <a
                     key={story.id}
-                    type="button"
-                    onClick={() => navigate('story', { storyId: story.id })}
-                    className="block w-full group p-md text-left rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface"
+                    href={`/?page=story&storyId=${encodeURIComponent(story.id)}`}
+                    onClick={(event) => {
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      navigate('story', { storyId: story.id });
+                    }}
+                    className="block w-full group p-md text-left rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt shadow-sm transition-colors duration-state-change hc-surface cursor-pointer"
                   >
                     <span className="grid grid-cols-1 md:grid-cols-12 gap-md items-center w-full">
                       <span className="block md:col-span-4 w-full">
@@ -284,7 +293,7 @@ export function HomePage() {
                         </span>
                       </span>
                     </span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -302,16 +311,17 @@ export function HomePage() {
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary">
               Active campaigns
             </h2>
-            <button
-              type="button"
-              onClick={() => navigate('campaigns')}
-              className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0"
+            <a
+              href="/?page=campaigns"
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate('campaigns');
+              }}
+              className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>See all campaigns</span>
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                arrow_forward
-              </span>
-            </button>
+              See all campaigns
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
@@ -396,16 +406,17 @@ export function HomePage() {
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary">
               Upcoming events
             </h2>
-            <button
-              type="button"
-              onClick={() => navigate('events')}
-              className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0"
+            <a
+              href="/?page=events"
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate('events');
+              }}
+              className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>See full calendar</span>
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                arrow_forward
-              </span>
-            </button>
+              See full calendar
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
@@ -439,18 +450,20 @@ export function HomePage() {
                 <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
                   {ev.accessInfo}
                 </p>
-                <button
-                  type="button"
-                  onClick={() =>
+                <a
+                  href={`/?page=events&eventTitle=${encodeURIComponent(ev.selectLabel)}&sectionId=rsvp-form`}
+                  onClick={(event) => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
                     navigate('events', {
                       eventTitle: ev.selectLabel,
                       sectionId: 'rsvp-form',
-                    })
-                  }
-                  className="mt-auto inline-flex items-center justify-center min-h-12 px-md py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt transition-colors duration-state-change"
+                    });
+                  }}
+                  className="mt-auto inline-flex items-center justify-center min-h-12 px-md py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt transition-colors duration-state-change cursor-pointer"
                 >
                   <span>{ev.ctaLabel}</span>
-                </button>
+                </a>
               </article>
             ))}
           </div>
@@ -474,11 +487,15 @@ export function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
             {resources.map((res) => (
-              <button
+              <a
                 key={res.id}
-                type="button"
-                onClick={() => navigate('resources', { sectionId: `resource-${res.id}` })}
-                className="flex items-center justify-between gap-md min-h-12 p-lg text-left rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-surface transition-colors duration-state-change"
+                href={`/?page=resources&sectionId=${encodeURIComponent(`resource-${res.id}`)}`}
+                onClick={(e) => {
+                  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  navigate('resources', { sectionId: `resource-${res.id}` });
+                }}
+                className="flex items-center justify-between gap-md min-h-12 p-lg text-left rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt hc-surface transition-colors duration-state-change cursor-pointer"
               >
                 <span className="flex items-center gap-md min-w-0 font-title text-title-lg text-light-primary dark:text-dark-primary">
                   <span
@@ -489,13 +506,7 @@ export function HomePage() {
                   </span>
                   <span>{res.title}</span>
                 </span>
-                <span
-                  className="material-symbols-outlined text-light-link dark:text-dark-link shrink-0"
-                  aria-hidden="true"
-                >
-                  arrow_forward
-                </span>
-              </button>
+              </a>
             ))}
           </div>
         </div>

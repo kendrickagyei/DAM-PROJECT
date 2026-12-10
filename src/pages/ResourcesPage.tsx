@@ -73,16 +73,17 @@ export function ResourcesPage() {
                       {res.contactOrAction}
                     </p>
                     {res.id === 'easy-read-library' && (
-                      <button
-                        type="button"
-                        onClick={() => navigate('stories')}
-                        className="mt-xs self-start inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link"
+                      <a
+                        href="/?page=stories"
+                        onClick={(e) => {
+                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                          e.preventDefault();
+                          navigate('stories');
+                        }}
+                        className="mt-xs self-start inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link cursor-pointer"
                       >
-                        <span>Browse Easy Read &amp; audio stories</span>
-                        <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                          arrow_forward
-                        </span>
-                      </button>
+                        Browse Easy Read &amp; audio stories
+                      </a>
                     )}
                   </div>
                 )}

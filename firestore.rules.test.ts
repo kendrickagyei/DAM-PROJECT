@@ -23,10 +23,10 @@ export const DIRTY_DOZEN_TESTS: DirtyDozenCase[] = [
   },
   {
     id: 2,
-    name: 'Unverified Email Admin Spoof',
-    collection: 'stories/spoof-1',
+    name: 'Unverified Non-Admin Story Create',
+    collection: 'stories/unverified-1',
     operation: 'create',
-    payload: { email_verified: false, email: 'agyeikendrick9@gmail.com' },
+    payload: { email_verified: false, email: 'unverified-editor@example.test' },
     expectedOutcome: 'PERMISSION_DENIED',
   },
   {

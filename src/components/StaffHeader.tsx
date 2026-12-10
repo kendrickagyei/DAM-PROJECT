@@ -13,7 +13,7 @@ export function StaffHeader({ onFocusForm }: { onFocusForm: () => void }) {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-xs min-h-12 font-label text-label-lg text-light-link dark:text-dark-link hover:underline hc-link whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span className="material-symbols-outlined text-lg" aria-hidden="true">
               arrow_back
@@ -47,7 +47,7 @@ export function StaffHeader({ onFocusForm }: { onFocusForm: () => void }) {
           <button
             type="button"
             onClick={onFocusForm}
-            className="w-full md:w-auto inline-flex items-center justify-center gap-xs min-h-12 h-12 px-lg py-sm rounded border border-transparent bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 whitespace-nowrap shrink-0 transition-colors duration-state-change"
+            className="w-full md:w-auto inline-flex items-center justify-center gap-xs min-h-12 h-12 px-lg py-sm rounded border border-transparent bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">
               add

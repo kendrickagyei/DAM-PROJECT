@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { useDam } from '../context/DamContext';
 import { StoryFormat } from '../types';
@@ -35,6 +35,30 @@ export function StoriesPage() {
       ? stories
       : stories.filter((s) => s.format === activeFilter);
 
+  const handleNavigationLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    onNavigate: () => void
+  ) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    onNavigate();
+  };
+  const getStoryHref = (storyId: string) =>
+    `/?page=story&storyId=${encodeURIComponent(storyId)}`;
+  const handleStoryLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    storyId: string
+  ) => handleNavigationLinkClick(event, () => navigate('story', { storyId }));
+
   const leadStory = filteredStories[0];
   const gridStories = filteredStories.slice(1);
 
@@ -66,7 +90,7 @@ export function StoriesPage() {
                     type="button"
                     onClick={() => setActiveFilter(filter.id)}
                     aria-pressed={active}
-                    className={`inline-flex items-center gap-xs min-h-12 px-md py-sm rounded font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                    className={`inline-flex items-center gap-xs min-h-12 px-md py-sm rounded font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer ${
                       active
                         ? 'bg-blue-900 text-paper px-lg'
                         : 'border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt'
@@ -83,16 +107,16 @@ export function StoriesPage() {
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => navigate('staff')}
-              className="w-full md:w-auto self-start lg:self-auto inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt whitespace-nowrap shrink-0 transition-colors duration-state-change"
+            <a
+              href="/?page=staff"
+              onClick={(event) => handleNavigationLinkClick(event, () => navigate('staff'))}
+              className="w-full md:w-auto self-start lg:self-auto inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded border-2 border-blue-900 dark:border-dark-primary text-blue-900 dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer"
             >
               <span className="material-symbols-outlined text-lg" aria-hidden="true">
                 edit_note
               </span>
               <span>Admin login &amp; publish news</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -125,13 +149,13 @@ export function StoriesPage() {
                   </span>
                 </div>
                 <h2 className="font-headline text-headline-md text-light-primary dark:text-dark-primary">
-                  <button
-                    type="button"
-                    onClick={() => navigate('story', { storyId: leadStory.id })}
-                    className="text-left hover:underline hc-link"
+                  <a
+                    href={getStoryHref(leadStory.id)}
+                    onClick={(event) => handleStoryLinkClick(event, leadStory.id)}
+                    className="text-left hover:underline hc-link cursor-pointer"
                   >
                     {leadStory.title}
-                  </button>
+                  </a>
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
                   {leadStory.excerpt} {leadStory.metaNote ? `${leadStory.metaNote}.` : ''}
@@ -140,16 +164,13 @@ export function StoriesPage() {
                   <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
                     By {leadStory.author}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => navigate('story', { storyId: leadStory.id })}
-                    className="w-full md:w-auto inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change whitespace-nowrap shrink-0"
+                  <a
+                    href={getStoryHref(leadStory.id)}
+                    onClick={(event) => handleStoryLinkClick(event, leadStory.id)}
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded bg-blue-900 text-paper font-label text-label-lg hover:bg-blue-600 transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>Read full story</span>
-                    <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                      arrow_forward
-                    </span>
-                  </button>
+                    Read full story
+                  </a>
                 </div>
               </div>
             </article>
@@ -191,13 +212,13 @@ export function StoriesPage() {
                         </span>
                       </div>
                       <h3 className="font-title text-title-lg text-light-primary dark:text-dark-primary">
-                        <button
-                          type="button"
-                          onClick={() => navigate('story', { storyId: story.id })}
-                          className="text-left hover:underline hc-link"
+                        <a
+                          href={getStoryHref(story.id)}
+                          onClick={(event) => handleStoryLinkClick(event, story.id)}
+                          className="text-left hover:underline hc-link cursor-pointer"
                         >
                           {story.title}
-                        </button>
+                        </a>
                       </h3>
                       <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
                         {story.excerpt}

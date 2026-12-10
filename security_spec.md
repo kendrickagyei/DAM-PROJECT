@@ -2,32 +2,32 @@
 
 ## 1. Data Invariants
 1. **Stories (`/stories/{storyId}`)**
-   - Public `get` and `list` are strictly restricted to documents where `isPublished == true` (except `get` for verified admins).
-   - Writes (`create`, `update`, `delete`) require a verified admin (`isAdmin()`) with `email_verified == true`.
+   - Public `get` and `list` are strictly restricted to documents where `isPublished == true`; admins may get unpublished documents, and the bootstrapped primary admin may list them.
+   - Writes (`create`, `update`, `delete`) require an authorized admin. The bootstrapped primary admin is exempt from email verification; all other admins must be verified.
    - `authorUid` and `createdAt` are immutable after creation; `createdAt == request.time` on create and `updatedAt == request.time` on create and update.
    - `storyId` must match `^[a-zA-Z0-9_\-]+$` (`<= 128` chars), and all strings and arrays enforce strict size bounds.
 
 2. **Events (`/events/{eventId}`)**
-   - Public `get` and `list` are strictly restricted to documents where `isPublished == true` (except `get` for verified admins).
-   - Writes (`create`, `update`, `delete`) require a verified admin (`isAdmin()`) with `email_verified == true`.
+   - Public `get` and `list` are strictly restricted to documents where `isPublished == true`; admins may get unpublished documents, and the bootstrapped primary admin may list them.
+   - Writes (`create`, `update`, `delete`) require an authorized admin. The bootstrapped primary admin is exempt from email verification; all other admins must be verified.
    - `authorUid` and `createdAt` are immutable; `updatedAt == request.time` on every write.
    - `locationIcon` must be `location_on` or `videocam`; `ctaVariant` must be `primary` or `outline`.
 
 3. **Drafts (`/drafts/{draftId}`)**
-   - Completely private to the creating staff editor (`ownerUid == request.auth.uid`) or verified admin (`get`/`update`/`delete`). `list` queries enforce `resource.data.ownerUid == request.auth.uid` with zero `get()`/`exists()` calls.
+   - Completely private to the creating staff editor (`ownerUid == request.auth.uid`) or authorized admin (`get`/`update`/`delete`). The bootstrapped primary admin may list all drafts; other editors' list queries enforce `resource.data.ownerUid == request.auth.uid` with zero `get()`/`exists()` calls.
    - `ownerUid` and `createdAt` are immutable.
 
 4. **Barrier Reports (`/barrierReports/{reportId}`)**
-   - PII/ownership boundary: `get` allowed only for the reporter (`reporterUid == request.auth.uid`) or admin; `list` enforces `resource.data.reporterUid == request.auth.uid || isBootstrappedAdmin()`.
+   - PII/ownership boundary: `get` allowed only for the reporter (`reporterUid == request.auth.uid`) or admin; `list` enforces `resource.data.reporterUid == request.auth.uid || isBootstrappedAdmin()`. The primary admin is exempt from email verification.
    - Creation forces initial `status == 'open'` and `reporterUid == request.auth.uid`.
    - Only admins can update `status` (`open` or `resolved`), locked via `affectedKeys().hasOnly(['status', 'updatedAt'])`.
 
 5. **Admins (`/admins/{adminUid}`)**
-   - Only the bootstrapped admin (`agyeikendrick9@gmail.com` with `email_verified == true`) can create, update, delete, or list admin documents. Users cannot self-assign admin privileges.
+   - Only the bootstrapped primary admin can create, update, delete, or list admin documents. This account does not require `email_verified`; other users cannot self-assign admin privileges.
 
 ## 2. The "Dirty Dozen" Payloads (Expected `PERMISSION_DENIED`)
 1. **Unauthenticated Story Create**: Anonymous request writing to `/stories/bad-1` -> DENIED (`isAdmin()` requires verified auth).
-2. **Unverified Email Admin Spoof**: Token with `email: "agyeikendrick9@gmail.com"`, `email_verified: false` writing to `/stories/spoof-1` -> DENIED (`email_verified == true` enforced).
+2. **Unverified Non-Admin Story Create**: Token with an unrelated email and `email_verified: false` writing to `/stories/unverified-1` -> DENIED (unverified users are not admins).
 3. **Self-Assigned Admin Escalation**: Regular user creating `/admins/<ownUid>` with `role: "admin"` -> DENIED (`isBootstrappedAdmin()` required).
 4. **Shadow Field Injection on Story Create**: Admin sending `{ ...validStory, isSuperAdmin: true }` -> DENIED (`keys().hasOnly(...)` blocks ghost fields).
 5. **Shadow Field Injection on Event Update**: Regular user or admin updating `/events/ev-1` with `{ title: "New", ghostFlag: true }` -> DENIED (`affectedKeys().hasOnly(...)` blocks ghost keys).

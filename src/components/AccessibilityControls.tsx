@@ -29,7 +29,7 @@ export function AccessibilityControls({ fullWidthMobile = false }: { fullWidthMo
               type="button"
               onClick={() => setTextSize(item.pct)}
               aria-pressed={active}
-              className={`inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded font-label ${item.tokenClass} transition-colors duration-state-change whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center justify-center min-h-12 min-w-12 px-sm rounded font-label ${item.tokenClass} transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-blue-900 text-paper'
                   : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt'
@@ -45,7 +45,7 @@ export function AccessibilityControls({ fullWidthMobile = false }: { fullWidthMo
         type="button"
         onClick={toggleHighContrast}
         aria-pressed={highContrast}
-        className={`inline-flex items-center justify-center gap-xs min-h-12 min-w-12 px-sm sm:px-md py-sm rounded border font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+        className={`inline-flex items-center justify-center gap-xs min-h-12 min-w-12 px-sm sm:px-md py-sm rounded border font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer ${
           highContrast
             ? 'border-blue-900 bg-blue-900 text-paper'
             : 'border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt'
